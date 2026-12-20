@@ -18,7 +18,7 @@ The phase-one Minerva backend supports static sequential MLP graphs with known s
 
 == 1. Run the Dry Sample
 
-From the repository root:
+From the `minerva/` directory:
 
 [source,bash]
 ----
