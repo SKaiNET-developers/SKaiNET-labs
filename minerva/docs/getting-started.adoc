@@ -9,7 +9,7 @@ Minerva export is for secure MCU deployment. It does not replace the general Sta
 
 You need:
 
-* A JDK supported by the repository build.
+* JDK 21 or newer, and a clone of SKaiNET-labs. Run every command below from its `minerva/` directory.
 * A local SKaiNET checkout.
 * Optional for the first dry run: no libminerva checkout is required.
 * Required for the real runtime proof: a libminerva checkout or install directory with `compiler/minerva_compile.py`, plus CMake when host verification should build and run.
@@ -22,7 +22,7 @@ From the repository root:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaTinyMlpSample
+./gradlew runMinervaTinyMlpSample
 ----
 
 When `MINERVA_COMPILER_SCRIPT` is not set, the sample still validates the graph, lowers it to the Minerva intermediate model, and writes the in-memory NPZ compiler input. This is the fastest way to check that the Minerva module is usable without installing libminerva first.
@@ -49,14 +49,14 @@ Run both examples in dry mode:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples
+./gradlew runMinervaSecureMcuExamples
 ----
 
 Run only one:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples \
+./gradlew runMinervaSecureMcuExamples \
   -Pminerva.example=sensor-classifier
 ----
 
@@ -76,7 +76,7 @@ Then run the local proof helper:
 
 [source,bash]
 ----
-MINERVA_RUNTIME_ROOT="$MINERVA_RUNTIME_ROOT" ./scripts/run-minerva-real-runtime-profile.sh
+MINERVA_RUNTIME_ROOT="$MINERVA_RUNTIME_ROOT" ./scripts/run-real-runtime-profile.sh
 ----
 
 The helper creates local, untracked profile inputs under `build/minerva-real-runtime-profile`:
@@ -92,7 +92,7 @@ You can also run the secure MCU examples against the same configured runtime:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples \
+./gradlew runMinervaSecureMcuExamples \
   -Pminerva.compilerScript="$MINERVA_COMPILER_SCRIPT" \
   -Pminerva.runtimeRoot="$MINERVA_RUNTIME_ROOT" \
   -Pminerva.calibrationNpz="$MINERVA_CALIBRATION_NPZ" \
@@ -156,6 +156,6 @@ The `graph` can come from the Kotlin DSL, a traced forward pass, a hand-built `C
 
 == 6. Continue
 
-* xref:how-to/minerva-export.adoc[Minerva export how-to] covers every option, metadata key, and troubleshooting case.
-* xref:explanation/minerva-secure-mcu-export.adoc[How Minerva secure MCU export fits] explains why Minerva is a sibling backend beside StableHLO and Arduino/C99 export.
-* xref:reference/graph-export-architecture.adoc[Graph export architecture] describes the shared export contracts used by StableHLO and Minerva.
+* link:export-how-to.adoc[Minerva export how-to] covers every option, metadata key, and troubleshooting case.
+* link:explanation.adoc[How Minerva secure MCU export fits] explains why Minerva is a sibling backend beside StableHLO and Arduino/C99 export.
+* link:https://skainet-developers.github.io/SKaiNET/skainet/reference/graph-export-architecture.html[Graph export architecture] describes the shared export contracts used by StableHLO and Minerva.

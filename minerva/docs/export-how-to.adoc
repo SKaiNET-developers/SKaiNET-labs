@@ -4,7 +4,7 @@ Minerva export packages a supported SKaiNET compute graph for secure MCU inferen
 
 Use this backend when the output must be a Minerva project bundle with compiler input, generated weights, firmware and host harnesses, a manifest, and host verification metadata.
 
-New to this backend? Start with xref:tutorials/minerva-getting-started.adoc[Minerva getting started] for the first dry run and real-runtime profile, then return here for the detailed option reference. For the conceptual model, see xref:explanation/minerva-secure-mcu-export.adoc[How Minerva secure MCU export fits].
+New to this backend? Start with link:getting-started.adoc[Minerva getting started] for the first dry run and real-runtime profile, then return here for the detailed option reference. For the conceptual model, see link:explanation.adoc[How Minerva secure MCU export fits].
 
 == When to Use Each Export Path
 
@@ -24,24 +24,23 @@ New to this backend? Start with xref:tutorials/minerva-getting-started.adoc[Mine
 
 == Setup
 
-Inside this repository, use the Minerva module directly:
+The exporter is a standalone Gradle project in SKaiNET-labs. It is not published to Maven Central:
+clone the repository and run the tasks from the `minerva/` directory, or add it to your own build as
+a composite build:
 
 [source,kotlin]
 ----
+// settings.gradle.kts
+includeBuild("path/to/SKaiNET-labs/minerva")
+
+// build.gradle.kts
 dependencies {
-    implementation(project(":skainet-compile:skainet-compile-minerva"))
+    implementation("sk.ainet.labs:skainet-minerva")
 }
 ----
 
-For a published application, use the SKaiNET BOM and the Minerva artifact:
-
-[source,kotlin,subs="attributes+"]
-----
-dependencies {
-    implementation(platform("sk.ainet:skainet-bom:{skainet_version}"))
-    implementation("sk.ainet.core:skainet-compile-minerva")
-}
-----
+Up to SKaiNET 0.68.0 the same code was published as `sk.ainet.core:skainet-compile-minerva`; that
+is the last published version.
 
 Configure libminerva through `MinervaExportOptions` or environment variables used by the maintained JVM sample:
 
@@ -190,8 +189,8 @@ Local CI recipe:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:jvmTest
-./gradlew :skainet-compile:skainet-compile-minerva:minervaHostVerification \
+./gradlew jvmTest
+./gradlew minervaHostVerification \
   -Pminerva.hostVerification.enabled=true \
   -Pminerva.runtimeRoot="$MINERVA_RUNTIME_ROOT" \
   -Pminerva.compilerScript="$MINERVA_COMPILER_SCRIPT" \
@@ -209,7 +208,7 @@ For a local checkout proof, the helper below creates an untracked key, calibrati
 
 [source,bash]
 ----
-MINERVA_RUNTIME_ROOT=/opt/libminerva ./scripts/run-minerva-real-runtime-profile.sh
+MINERVA_RUNTIME_ROOT=/opt/libminerva ./scripts/run-real-runtime-profile.sh
 ----
 
 == Firmware Integration
@@ -258,16 +257,16 @@ Run the sample after configuring libminerva:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:jvmTest
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaTinyMlpSample
+./gradlew jvmTest
+./gradlew runMinervaTinyMlpSample
 ----
 
 Run the richer secure MCU examples:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaSecureMcuExamples \
+./gradlew runMinervaSecureMcuExamples
+./gradlew runMinervaSecureMcuExamples \
   -Pminerva.example=safety-guard
 ----
 
@@ -277,7 +276,7 @@ Without `MINERVA_COMPILER_SCRIPT`, the sample task runs a dry validation through
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:runMinervaTinyMlpSample \
+./gradlew runMinervaTinyMlpSample \
   -Pminerva.compilerScript="$MINERVA_COMPILER_SCRIPT" \
   -Pminerva.runtimeRoot="$MINERVA_RUNTIME_ROOT" \
   -Pminerva.calibrationNpz="$MINERVA_CALIBRATION_NPZ" \
@@ -291,7 +290,7 @@ For CI, prefer the gated verification profile:
 
 [source,bash]
 ----
-./gradlew :skainet-compile:skainet-compile-minerva:minervaHostVerification \
+./gradlew minervaHostVerification \
   -Pminerva.hostVerification.enabled=true \
   -Pminerva.compilerScript="$MINERVA_COMPILER_SCRIPT" \
   -Pminerva.runtimeRoot="$MINERVA_RUNTIME_ROOT"

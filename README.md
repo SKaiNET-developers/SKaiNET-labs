@@ -14,6 +14,14 @@ KleidiAI, and an independent StableHLO→IREE compiled path that cross-checks it
 tagged, logged, and reproducible on Arm64 hardware you already own — start with the
 [reproduction ladder](tinyllama-arm/README.md#try-it--the-reproduction-ladder).
 
+### [`minerva/`](minerva/) — secure-MCU export through libminerva
+
+Exports static MLP graphs from SKaiNET to a libminerva project bundle (encrypted, integrity-verified
+inference on microcontrollers down to the ATmega328P), with a dry-run sample and an optional host
+verification run against a libminerva checkout. Moved here from SKaiNET core (`skainet-compile-minerva`,
+last published in 0.68.0) and incubating: start with
+[getting started](minerva/docs/getting-started.adoc).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Individual projects carry their own third-party notices.

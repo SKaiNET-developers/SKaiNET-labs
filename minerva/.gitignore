@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+build/
+*.log
+.DS_Store
+
+# Device keys and generated secrets must never be committed.
+*.key
+secrets.h
+
+__pycache__/
+*.pyc
+.claude/

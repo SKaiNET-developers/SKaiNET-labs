@@ -93,7 +93,7 @@ EOF
 
 cd "${ROOT_DIR}"
 
-./gradlew :skainet-compile:skainet-compile-minerva:minervaHostVerification \
+./gradlew minervaHostVerification \
   -Pminerva.hostVerification.enabled=true \
   -Pminerva.runtimeRoot="${RUNTIME_ROOT}" \
   -Pminerva.compilerScript="${COMPILER_SCRIPT}" \

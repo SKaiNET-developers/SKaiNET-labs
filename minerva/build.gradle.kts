@@ -1,11 +1,10 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-    alias(libs.plugins.vanniktech.mavenPublish)
-    alias(libs.plugins.binary.compatibility.validator)
-    id("sk.ainet.dokka")
+    alias(libs.plugins.kotlin.multiplatform)
 }
+
+group = "sk.ainet.labs"
 
 kotlin {
     explicitApi()
@@ -18,13 +17,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api(project(":skainet-lang:skainet-lang-core"))
-            api(project(":skainet-compile:skainet-compile-core"))
-            api(project(":skainet-compile:skainet-compile-dag"))
+            api(project.dependencies.platform(libs.skainet.bom))
+            api(libs.skainet.lang.core)
+            api(libs.skainet.compile.core)
+            api(libs.skainet.compile.dag)
         }
 
         commonTest.dependencies {
-            implementation(libs.kotlin.test)
+            implementation(kotlin("test"))
         }
     }
 }
