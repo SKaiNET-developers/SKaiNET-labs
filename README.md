@@ -22,6 +22,14 @@ verification run against a libminerva checkout. Moved here from SKaiNET core (`s
 last published in 0.68.0) and incubating: start with
 [getting started](minerva/docs/getting-started.adoc).
 
+### [`arduino/`](arduino/) — Arduino C/C++ generation
+
+Generates a standalone Arduino library with static memory allocation from a SKaiNET model. Moved
+here from SKaiNET core (`skainet-compile-c`, last published in 0.68.0). **Not numerically verified:**
+the generated code for a dense layer with ReLU returns 15 wrong scores of 27 on a host, so every
+export is refused unless the caller opts in. Start with the
+[known defects](arduino/README.md#known-defects).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Individual projects carry their own third-party notices.
