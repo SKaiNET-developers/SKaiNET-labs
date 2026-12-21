@@ -44,7 +44,8 @@ class SinusApproximatorExportTest {
                     println("Forward pass completed")
                 },
                 outputPath = outputPath,
-                libraryName = libraryName
+                libraryName = libraryName,
+                allowUnverified = true,
             )
             
             println("Library generated at: ${result.libraryPath}")

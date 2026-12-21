@@ -33,10 +33,11 @@ public class CCodegenFacade {
     public fun <T : Any> exportToArduinoLibrary(
         model: T,
         outputPath: String,
-        libraryName: String = model::class.simpleName ?: "SKaiNETModel"
+        libraryName: String = model::class.simpleName ?: "SKaiNETModel",
+        allowUnverified: Boolean = false,
     ): ArduinoLibraryResult {
         return when (model) {
-            is ComputeGraph -> exportGraphToArduinoLibrary(model, outputPath, libraryName)
+            is ComputeGraph -> exportGraphToArduinoLibrary(model, outputPath, libraryName, allowUnverified)
             else -> {
                 error(
                     buildString {
@@ -74,10 +75,12 @@ public class CCodegenFacade {
         model: T,
         forwardPass: (sk.ainet.context.ExecutionContext) -> Unit,
         outputPath: String,
-        libraryName: String = model::class.simpleName ?: "SKaiNETModel"
+        libraryName: String = model::class.simpleName ?: "SKaiNETModel",
+        allowUnverified: Boolean = false,
     ): ArduinoLibraryResult {
+        refuseUnlessAllowed(allowUnverified)
         // If caller passed a graph as model, keep the fast path
-        if (model is ComputeGraph) return exportGraphToArduinoLibrary(model, outputPath, libraryName)
+        if (model is ComputeGraph) return exportGraphToArduinoLibrary(model, outputPath, libraryName, allowUnverified)
 
         // Record a single forward pass under the new graph/tape execution context.
         // Bridge this context's tape to the global Execution.tapeStack so callers using
@@ -116,7 +119,7 @@ public class CCodegenFacade {
             else -> tape.toComputeGraph()
         }
 
-        return exportGraphToArduinoLibrary(graph, outputPath, libraryName)
+        return exportGraphToArduinoLibrary(graph, outputPath, libraryName, allowUnverified)
     }
 
     /**
@@ -133,8 +136,10 @@ public class CCodegenFacade {
     public fun exportGraphToArduinoLibrary(
         graph: ComputeGraph,
         outputPath: String,
-        libraryName: String
+        libraryName: String,
+        allowUnverified: Boolean = false,
     ): ArduinoLibraryResult {
+        refuseUnlessAllowed(allowUnverified)
         require(outputPath.isNotBlank()) { "outputPath cannot be blank" }
         require(libraryName.isNotBlank()) { "libraryName cannot be blank" }
 
@@ -237,6 +242,10 @@ public class CCodegenFacade {
         }
     }
 
+    private fun refuseUnlessAllowed(allowUnverified: Boolean) {
+        if (!allowUnverified) throw UnverifiedExportException()
+    }
+
     /**
      * Writes the generated library components to the physical disk.
      * This bridges the gap while ArduinoLibraryPackager has placeholder implementations.
@@ -292,3 +301,16 @@ public class CCodegenFacade {
         return outputShape.toIntArray()
     }
 }
+
+/**
+ * Thrown by [CCodegenFacade] unless the caller passes `allowUnverified = true`.
+ *
+ * The generated code is not verified numerically. For a dense layer with ReLU it compiled on a
+ * host and returned 15 wrong scores of 27 (see `DenseReluHostRegressionTest` and the README).
+ * A caller that opts in has to check the numbers of the generated library itself.
+ */
+public class UnverifiedExportException : IllegalStateException(
+    "Arduino C export is not verified numerically: generated code for a dense layer with ReLU returns wrong " +
+        "scores (see the README of SKaiNET-labs/arduino). Pass allowUnverified = true to export anyway, " +
+        "and check the numbers of the generated library before you rely on them.",
+)

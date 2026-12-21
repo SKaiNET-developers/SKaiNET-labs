@@ -32,7 +32,8 @@ class CCodegenFacadeTest {
             facade.exportGraphToArduinoLibrary(
                 graph = graph,
                 outputPath = "/tmp/test",
-                libraryName = "TestLibrary"
+                libraryName = "TestLibrary",
+                allowUnverified = true,
             )
             // Should fail with empty graph
             assertTrue(false, "Expected exception for empty graph")

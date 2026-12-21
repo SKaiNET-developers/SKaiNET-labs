@@ -1,0 +1,16 @@
+[versions]
+kotlin = "2.5.0"
+# SKaiNET core BOM. 0.68.0 is also the last release that shipped this exporter as
+# sk.ainet.core:skainet-compile-c; from here on it lives in this project only.
+core = "0.68.0"
+
+[libraries]
+skainet-bom = { module = "sk.ainet:skainet-bom", version.ref = "core" }
+skainet-lang-core = { module = "sk.ainet.core:skainet-lang-core" }
+skainet-lang-models = { module = "sk.ainet.core:skainet-lang-models" }
+skainet-compile-core = { module = "sk.ainet.core:skainet-compile-core" }
+skainet-compile-dag = { module = "sk.ainet.core:skainet-compile-dag" }
+skainet-backend-cpu = { module = "sk.ainet.core:skainet-backend-cpu" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
