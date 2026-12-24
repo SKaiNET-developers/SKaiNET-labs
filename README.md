@@ -1,8 +1,16 @@
 # SKaiNET-labs
 
+[![SKaiNET incubator project](https://img.shields.io/badge/SKaiNET-incubator-orange)](https://skainet-developers.github.io/SKaiNET/skainet/reference/stability.html#_project_status)
+
 SKaiNET projects incubator — experiments and applied projects built on
 [SKaiNET](https://github.com/SKaiNET-developers/SKaiNET), graduated here once they carry
 reproducible results.
+
+**Incubator** is a project status of SKaiNET: the projects here belong to SKaiNET, but they are
+provided as they are. They have no release and no compatibility from one commit to the next, they
+are not in the SKaiNET BOM, and a project may be removed. What a project must have to be here, and
+what it takes to become an official part of SKaiNET, is written in
+[Stability levels and project status](https://skainet-developers.github.io/SKaiNET/skainet/reference/stability.html).
 
 ## Projects
 
