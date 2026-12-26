@@ -38,6 +38,13 @@ the generated code for a dense layer with ReLU returns 15 wrong scores of 27 on 
 export is refused unless the caller opts in. Start with the
 [known defects](arduino/README.md#known-defects).
 
+### [`fitq-eval/`](fitq-eval/) — is FITQ 2.0 worth supporting on the CPU path?
+
+Evaluates the [FITQ 2.0](https://github.com/Morrowmake/fitq) weight format on published SKaiNET
+artifacts, before SKaiNET Core changes for it. The scalar decoder matches all official vectors.
+Speed, memory and answer quality against Q4_K are **not measured yet**: see the
+[status table](fitq-eval/README.md#status).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Individual projects carry their own third-party notices.
