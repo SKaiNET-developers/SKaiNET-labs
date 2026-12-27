@@ -1,0 +1,14 @@
+[versions]
+kotlin = "2.5.0"
+core = "1.0.0-beta01"
+serialization = "1.13.0"
+
+[libraries]
+skainet-bom = { module = "sk.ainet:skainet-bom", version.ref = "core" }
+skainet-lang-core = { module = "sk.ainet.core:skainet-lang-core" }
+skainet-io-core = { module = "sk.ainet.core:skainet-io-core" }
+skainet-io-safetensors = { module = "sk.ainet.core:skainet-io-safetensors" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

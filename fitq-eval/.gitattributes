@@ -1,0 +1,2 @@
+# The vectors and their manifests are hash-checked: never change their line endings.
+src/test/resources/vectors_v2/** -text
