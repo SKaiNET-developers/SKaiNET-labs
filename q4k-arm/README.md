@@ -5,8 +5,8 @@ It is accepted when **one thread is at least 1.15 times as fast** on an Apple M 
 
 | Machine | Result |
 | --- | --- |
-| Apple M chip | **open** |
-| DGX Spark | **open** |
+| Apple M chip | Apple M1 Pro median 1.695 PASS, same bits |
+| DGX Spark | DGX Spark median 1.590 PASS, same bits |
 | Arduino VENTUNO Q, Cortex-A78C | 1.7 (GCC 8.3), 1.9 (Clang 19) |
 | Arduino VENTUNO Q, Cortex-A55 | 1.5 (GCC 8.3), 1.3 (Clang 19) |
 | Synaptics SL2619, Cortex-A55 | 1.5 (GCC 8.3), 1.3 (Clang 19) |
