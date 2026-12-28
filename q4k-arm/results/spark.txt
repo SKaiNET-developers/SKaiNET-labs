@@ -1,0 +1,25 @@
+label spark, 2026-12-28 22:37
+Linux 7.0.0-1019-nvidia aarch64
+old 9c4f196aeb69ee4ac87909a37f6b30ab1f62493e
+new 4439fbd574a2e6d09cb7e9eeacc9e543b7b974d0
+CPU(s): 20
+Model name: Cortex-X925
+CPU(s) scaling MHz: 100%
+CPU max MHz: 3900.0000
+Model name: Cortex-A725
+CPU(s) scaling MHz: 100%
+CPU max MHz: 2808.0000
+performance
+load average: 0.11, 0.06, 0.02
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+pinned to core 5
+run 1
+2048 x 256: old 34.44, new 56.24 billion weights/s, factor 1.633 (quartiles old 34.44-34.45, new 56.21-56.26), same bits: yes
+4096 x 8192: old 32.21, new 51.20 billion weights/s, factor 1.590 (quartiles old 32.15-32.32, new 50.76-51.48), same bits: yes
+run 2
+2048 x 256: old 34.45, new 56.28 billion weights/s, factor 1.634 (quartiles old 34.44-34.46, new 56.26-56.31), same bits: yes
+4096 x 8192: old 32.58, new 52.42 billion weights/s, factor 1.609 (quartiles old 32.44-32.79, new 52.15-52.55), same bits: yes
+run 3
+2048 x 256: old 34.45, new 56.30 billion weights/s, factor 1.634 (quartiles old 34.43-34.45, new 56.28-56.32), same bits: yes
+4096 x 8192: old 32.21, new 51.23 billion weights/s, factor 1.590 (quartiles old 32.10-32.29, new 50.67-51.61), same bits: yes
+RESULT spark: PASS, median factor 1.590 on the large matrix (needed: 1.15), same bits: yes
