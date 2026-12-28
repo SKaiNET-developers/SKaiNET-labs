@@ -45,9 +45,11 @@ depend on the hardware.
 
 ## Speed
 
-`native/` has an `fq4` matrix-vector product with INT8 activations in C: AVX-512 VNNI, AVX2, ARM NEON with
+`native/` has `fq3` and `fq4` matrix-vector products with INT8 activations in C: AVX-512 VNNI, AVX2, ARM NEON with
 dot product, and plain C. It reads the weight parts where they are, without a copy or an expansion to
-FP32, and picks the kernel at run time.
+FP32, and picks the kernel at run time. All timings below are of the first `fq4`
+kernel. The `fq3` kernels and the current NEON version, which decodes four rows at a time, came later and
+are not timed on ARM hardware yet.
 
 ```
 cd native
@@ -72,7 +74,7 @@ for x86, where it is also built without AVX flags. Against an experimental AVX2 
 kernel, which is not in this repository, `fq4` with AVX2 is about equally fast (188 to 192 ms for both). The compiler
 matters too: with Clang 18 the shipped Q4_K takes 391 ms.
 
-On Apple M1 Pro and DGX Spark CPUs, NEON `fq4` reached 43–45% of shipped Q4_K throughput
+On Apple M1 Pro and DGX Spark CPUs, that first NEON `fq4` reached 43–45% of shipped Q4_K throughput
 with one thread and 37–40% with four (median paired ratios, rounded). See the
 [ARM measurements and reproduction steps](native/benchmarks/arm/README.md).
 These kernel timings leave end-to-end tokens per second in SKaiNET open.
@@ -83,7 +85,7 @@ shapes, all kernels give the same bits, on x86 and on ARM.
 
 ## What is not here
 
-- Native kernels for codes other than `fq4`, a SKaiNET `TensorView` over the weights and any memory number.
+- Native kernels for codes other than `fq3` and `fq4`, a SKaiNET `TensorView` over the weights and any memory number.
 - Unrotated weights in the INT8 forward pass. The specification calls their arithmetic A16 and does not
   define it. They decode correctly.
 - The check of a shard's own SHA-256, which covers padding too. Each tensor's SHA-256 is checked on read.
@@ -99,7 +101,7 @@ shapes, all kernels give the same bits, on x86 and on ARM.
 | `FitqManifest.kt` | Manifest parsing, digests and refusals |
 | `FitqCheckpoint.kt` | A folder, through SKaiNET's `StreamingSafeTensorsReader` |
 | `ActivationReference.kt` | The specified INT8 forward pass, as a reference for kernels |
-| `native/` | The `fq4` kernels in C, their tests and the comparison with Q4_K |
+| `native/` | The `fq3` and `fq4` kernels in C, their tests and the comparison with Q4_K |
 
 ## License
 

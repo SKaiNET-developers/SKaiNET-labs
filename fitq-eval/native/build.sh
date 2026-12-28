@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the fq4 kernels, and with a SKaiNET checkout also the comparison with its Q4_K kernel.
+# Builds the fq3 and fq4 kernels, and with a SKaiNET checkout also the comparison with its Q4_K kernel.
 #   ./build.sh [path/to/SKaiNET]      CC=... and OUT=... override the compiler and the output folder
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -7,16 +7,22 @@ CC=${CC:-cc}; OUT=${OUT:-build}; SKAINET=${1:-}
 mkdir -p "$OUT"
 FLAGS="-std=c11 -O3 -Wall -Wextra -ffp-contract=off -fno-math-errno -fno-trapping-math"
 arch=$("$CC" -dumpmachine)
-variant() { "$CC" $FLAGS "${@:2}" -DFITQ_VARIANT="$1" -c fitq_fq4_impl.c -o "$OUT/fq4_$1.o"; objects+=("$OUT/fq4_$1.o"); }
+variant() {
+  local bits
+  for bits in 3 4; do
+    "$CC" $FLAGS "${@:2}" -DFITQ_BITS=$bits -DFITQ_VARIANT="$1" -c fitq_kernels_impl.c -o "$OUT/fq${bits}_$1.o"
+    objects+=("$OUT/fq${bits}_$1.o")
+  done
+}
 objects=()
 variant scalar
 case "$arch" in
   x86_64*) variant avx2 -mavx2; variant avx512vnni -mavx512f -mavx512bw -mavx512vl -mavx512dq -mavx512vnni -mprefer-vector-width=512 ;;
   aarch64*|arm64*) variant neon -march=armv8.2-a+dotprod ;;
-  *) echo "only the scalar kernel is available for $arch" ;;
+  *) echo "only the scalar kernels are available for $arch" ;;
 esac
-"$CC" $FLAGS -c fitq_fq4.c -o "$OUT/fitq_fq4.o"
-objects+=("$OUT/fitq_fq4.o")
+"$CC" $FLAGS -c fitq_kernels.c -o "$OUT/fitq_kernels.o"
+objects+=("$OUT/fitq_kernels.o")
 "$CC" $FLAGS check.c "${objects[@]}" -lm -o "$OUT/check"
 [ -n "$SKAINET" ] || exit 0
 
