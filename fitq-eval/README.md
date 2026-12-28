@@ -13,7 +13,7 @@ streams, row scales, signs), which a SKaiNET `TensorView` cannot express today.
 | Question | Pass | Result |
 |---|---|---|
 | Is decoding correct? | All official FITQ vectors match | **Yes**, see below |
-| Is it fast enough? | Native `fq4` reaches 50% of native Q4_K decode speed | **Kernel: yes on x86**, on one core. ARM and a full decode are not measured, see [Speed](#speed) |
+| Is it fast enough? | Native `fq4` reaches 50% of native Q4_K decode speed | **Kernel: yes on x86**, on one core. **Below target on ARM** at one and four threads. Full decode remains unmeasured. See [Speed](#speed) |
 | Does it save memory? | No more than Q4_K, no full FP32 copy | Not measured |
 | Are the answers as good? | No larger output error, no lower token agreement than Q4_K | Not measured |
 
@@ -72,8 +72,10 @@ for x86, where it is also built without AVX flags. Against an experimental AVX2 
 kernel, which is not in this repository, `fq4` with AVX2 is about equally fast (188 to 192 ms for both). The compiler
 matters too: with Clang 18 the shipped Q4_K takes 391 ms.
 
-Not measured: ARM speed, more than one thread, and tokens per second in SKaiNET. The ARM kernel passes the
-tests under QEMU, which says nothing about its speed.
+On Apple M1 Pro and DGX Spark CPUs, NEON `fq4` reached 43–45% of shipped Q4_K throughput
+with one thread and 37–40% with four (median paired ratios, rounded). See the
+[ARM measurements and reproduction steps](native/benchmarks/arm/README.md).
+These kernel timings leave end-to-end tokens per second in SKaiNET open.
 
 `test.py` checks every kernel against the official end-to-end vectors: INT8 activations, block sums and
 integer dot products are equal, and the FP32 outputs are within FITQ's 2^-22. On random weights in six
