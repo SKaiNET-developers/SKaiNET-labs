@@ -53,6 +53,14 @@ the hardware the SHARK/IREE stack targets. The architecture is mapped and an IRE
 is included. **No SKaiNET measurements yet:** see the
 [research questions](shark-iree/README.md#research-questions).
 
+### [`iree-hexagon/`](iree-hexagon/) — SKaiNET on the Arduino VENTUNO Q's NPU, through IREE
+
+Asks whether a SKaiNET graph can run on the Hexagon NPU of the
+[Arduino VENTUNO Q](https://docs.arduino.cc/hardware/ventuno-q) through an IREE plugin that lives
+outside the IREE source tree. The board is checked and the port of an existing plugin is planned in
+five steps with gates. **Plan only, nothing is built yet:** start with
+[the plan](iree-hexagon/docs/04-plan.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Individual projects carry their own third-party notices.
