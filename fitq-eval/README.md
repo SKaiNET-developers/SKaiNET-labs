@@ -13,7 +13,7 @@ streams, row scales, signs), which a SKaiNET `TensorView` cannot express today.
 | Question | Pass | Result |
 |---|---|---|
 | Is decoding correct? | All official FITQ vectors match | **Yes**, see below |
-| Is it fast enough? | Native `fq4` reaches 50% of native Q4_K decode speed | **Kernel: yes on x86**, on one core. **Below target on ARM** at one and four threads. Full decode remains unmeasured. See [Speed](#speed) |
+| Is it fast enough? | Native `fq4` reaches 50% of native Q4_K decode speed | **Kernel: yes on x86**, on one core. **Updated ARM fq4** clears 50% on M1 Pro and on one Spark thread, reaching 49.8% on four Spark threads. Full decode remains unmeasured. See [Speed](#speed) |
 | Does it save memory? | No more than Q4_K, no full FP32 copy | Not measured |
 | Are the answers as good? | No larger output error, no lower token agreement than Q4_K | Not measured |
 
@@ -47,9 +47,7 @@ depend on the hardware.
 
 `native/` has `fq3` and `fq4` matrix-vector products with INT8 activations in C: AVX-512 VNNI, AVX2, ARM NEON with
 dot product, and plain C. It reads the weight parts where they are, without a copy or an expansion to
-FP32, and picks the kernel at run time. All timings below are of the first `fq4`
-kernel. The `fq3` kernels and the current NEON version, which decodes four rows at a time, came later and
-are not timed on ARM hardware yet.
+FP32, and picks the kernel at run time. The Xeon timings below use the original `fq4`. The ARM comparison includes the updated four-row NEON kernel and `fq3`.
 
 ```
 cd native
@@ -75,7 +73,9 @@ kernel, which is not in this repository, `fq4` with AVX2 is about equally fast (
 matters too: with Clang 18 the shipped Q4_K takes 391 ms.
 
 On Apple M1 Pro and DGX Spark CPUs, that first NEON `fq4` reached 43–45% of shipped Q4_K throughput
-with one thread and 37–40% with four (median paired ratios, rounded). See the
+with one thread and 37–40% with four (median paired ratios, rounded). The updated `fq4` reached 75.1% and 57.1% on M1 Pro
+and 58.0% and 49.8% on Spark (one and four threads respectively). The new `fq3`
+reached 93.6% and 75.3% on M1 Pro and 69.6% and 56.1% on Spark. See the
 [ARM measurements and reproduction steps](native/benchmarks/arm/README.md).
 These kernel timings leave end-to-end tokens per second in SKaiNET open.
 
