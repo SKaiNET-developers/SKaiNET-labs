@@ -17,6 +17,11 @@ hardware that the SHARK/IREE stack targets.
 
 Boxes with a tint are SKaiNET. Boxes without a tint are the original SHARK/IREE stack.
 
+The untinted part is redrawn from the diagram "SHARK/IREE Architecture" in the README of
+[nod-ai/iree-amd-aie](https://github.com/nod-ai/iree-amd-aie), under the Apache License 2.0 with LLVM
+Exceptions. Its authors mark it as out of date. The SKaiNET part was added for this project. Details:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 | | 1. Direct exec | 2. Compile |
 |---|---|---|
 | Entry point | `CpuExecutionContext` | `RecordingExecutionContext`, `HloGenerator` |
