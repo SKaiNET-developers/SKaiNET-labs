@@ -1,0 +1,26 @@
+label m1-pro, 2026-12-28 22:22
+Darwin 27.2.0 arm64
+old 9c4f196aeb69ee4ac87909a37f6b30ab1f62493e
+new 4439fbd574a2e6d09cb7e9eeacc9e543b7b974d0
+Apple M1 Pro
+ lowpowermode 0
+Now drawing from 'AC Power'
+load averages: 11.08 4.90 4.40
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+time.c:21:61: warning: implicit conversion from 'int' to 'float' changes value from 2147483647 to 2147483648 [-Wimplicit-const-int-float-conversion]
+ 21 | for (int i = 0; i < k; ++i) x[i] = (float) rand() / RAND_MAX - 0.5f;
+ | ~ ^~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdlib.h:124:18: note: expanded from macro 'RAND_MAX'
+ 124 | #define RAND_MAX 0x7fffffff
+ | ^~~~~~~~~~
+1 warning generated.
+run 1
+2048 x 256: old 21.17, new 33.24 billion weights/s, factor 1.570 (quartiles old 21.02-21.27, new 33.02-33.38), same bits: yes
+4096 x 8192: old 20.14, new 34.26 billion weights/s, factor 1.701 (quartiles old 19.90-20.36, new 33.64-34.79), same bits: yes
+run 2
+2048 x 256: old 21.13, new 33.11 billion weights/s, factor 1.566 (quartiles old 21.02-21.21, new 32.94-33.26), same bits: yes
+4096 x 8192: old 20.42, new 34.60 billion weights/s, factor 1.695 (quartiles old 20.26-20.49, new 33.82-35.00), same bits: yes
+run 3
+2048 x 256: old 21.10, new 33.14 billion weights/s, factor 1.570 (quartiles old 21.01-21.17, new 32.97-33.33), same bits: yes
+4096 x 8192: old 20.35, new 34.34 billion weights/s, factor 1.688 (quartiles old 20.13-20.39, new 33.90-34.74), same bits: yes
+RESULT m1-pro: PASS, median factor 1.695 on the large matrix (needed: 1.15), same bits: yes
