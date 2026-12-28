@@ -30,11 +30,9 @@ Green: works or is in place. Yellow: exists, untested on this board. Red: has to
 - **Chat with an LLM on the board now:** GenieX or llama.cpp. Both use 4-bit weights.
 - **SKaiNET's own models on the NPU:** this plugin, small models first. It multiplies matrices only in 16-bit float on the matrix unit today, which is too heavy for larger LLMs.
 
-## Continue here
+## Next step
 
-Start Claude Code in this folder with:
-
-> Read README.md and docs/. Carry out step 1 of docs/04-plan.md and stop at its gate. Ask me before you install anything, download more than 1 GB, or connect to the board.
+Step 1 of the plan, on the laptop only: see [PLAN.md](PLAN.md).
 
 ## License
 
