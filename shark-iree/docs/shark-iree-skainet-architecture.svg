@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2510 1110" width="2510" height="1110" role="img" aria-labelledby="ttl dsc"><title id="ttl">SHARK/IREE architecture with SKaiNET</title><desc id="dsc">SKaiNET runs a Kotlin DSL model either directly on CPU kernels, bypassing IREE, or records it to a graph and exports StableHLO, which enters IREE at the LinAlg, Arith, Tensor, SCF level.</desc><defs><style>@font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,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) format("woff2")}text{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",cursive}</style></defs><rect width="2510" height="1110" fill="#fff"/><g fill="none" stroke-linecap="round"><text x="1260" y="46" font-size="40.3" fill="#1e1e1e" text-anchor="middle">SHARK/IREE Architecture + SKaiNET</text>
+<g id="shark-iree"><title>SHARK/IREE (original diagram)</title>
+<rect x="848" y="219.20000000000002" width="1648" height="680" rx="24" fill="none" stroke="#0c6fbd" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="870" y="207.20000000000002" font-size="17.9" fill="#0c6fbd" text-anchor="start">ONNX Runtime Endpoint | PYTHON API</text>
+<path d="M1579.0 86.8 C1620.3 88.7, 1656.8 88.4, 1769.4 86.8 M1580.3 87.8 C1646.3 88.7, 1714.1 88.7, 1770.7 87.3 M1769.6 87.7 C1770.9 119.5, 1771.6 150.3, 1772.3 185.7 M1770.8 88.3 C1770.6 114.7, 1771.6 141.6, 1771.5 184.4 M1770.2 182.6 C1711.2 183.7, 1653.3 183.9, 1581.5 185.0 M1770.2 184.8 C1726.2 184.6, 1682.4 184.7, 1581.3 184.2 M1579.8 182.2 C1582.0 165.2, 1581.9 145.2, 1580.9 87.6 M1580.3 184.8 C1581.1 150.2, 1580.7 117.2, 1579.9 88.8" stroke="#1e1e1e" stroke-width="1.6" fill="none"/>
+<text x="1675.8000000000002" y="115" font-size="22.4" fill="#1e1e1e" text-anchor="middle">PyTorch 2.0</text>
+<path d="M1606.5 125.5 C1633.3 122.9, 1663.1 123.6, 1745.4 125.0 M1605.6 123.2 C1658.1 123.2, 1709.3 124.5, 1746.1 123.1 M1744.2 124.0 C1744.6 132.0, 1746.0 141.1, 1746.8 147.1 M1745.2 124.5 C1746.5 132.4, 1744.9 139.9, 1746.0 147.8 M1744.3 148.2 C1698.6 149.1, 1655.1 148.7, 1606.4 146.8 M1745.3 147.8 C1717.0 147.1, 1687.1 148.7, 1606.2 147.4 M1606.0 147.7 C1605.7 142.5, 1604.0 133.3, 1604.6 124.3 M1606.4 148.8 C1606.5 140.3, 1606.5 132.9, 1606.2 124.8" stroke="#1e1e1e" stroke-width="1.6" fill="none"/>
+<text x="1675.8000000000002" y="140.8" font-size="17.9" fill="#1e1e1e" text-anchor="middle">Dynamo</text>
+<text x="1675.8000000000002" y="171" font-size="14.6" fill="#e8710a" text-anchor="middle">github.com/pytorch/pytorch</text>
+<path d="M1791.7 102.6 C1829.4 100.7, 1863.8 102.5, 1974.7 101.5 M1792.1 102.3 C1863.3 101.5, 1935.4 102.2, 1974.6 102.6 M1975.6 102.2 C1975.6 131.1, 1974.0 163.1, 1974.4 186.1 M1974.6 102.7 C1974.5 120.3, 1973.8 138.4, 1973.6 185.2 M1975.3 184.2 C1913.0 185.3, 1850.6 188.1, 1792.4 186.3 M1973.5 186.6 C1903.5 185.3, 1833.7 184.9, 1792.4 186.3 M1793.3 187.3 C1791.1 152.3, 1791.5 123.4, 1793.1 103.0 M1791.9 186.8 C1791.3 163.0, 1791.8 139.8, 1791.9 102.8" stroke="#1e1e1e" stroke-width="1.6" fill="none"/>
+<text x="1883" y="129.6" font-size="17.9" fill="#0c6fbd" text-anchor="middle">Quantization</text>
+<text x="1883" y="150.07999999999998" font-size="17.9" fill="#0c6fbd" text-anchor="middle">Library</text>
+<text x="1883" y="168.68" font-size="15.7" fill="#0c6fbd" text-anchor="middle">(VitisAI / Brevitas / HF)</text>
+<rect x="2016" y="116" width="176" height="40" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="2104" y="142" font-size="17.9" fill="#0c6fbd" text-anchor="middle">ONNX + QDQ Models</text>
+<path d="M1769.9 147.6 C1774.0 149.5, 1779.2 148.7, 1788.7 149.6 M1771.6 147.6 C1774.7 147.3, 1779.2 147.5, 1789.7 148.4" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1791.3 147.0 C1788.0 149.7, 1786.1 151.1, 1776.2 154.3" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1790.5 149.0 C1786.4 146.7, 1784.4 146.3, 1777.0 141.0" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1684.0 190.4 C1684.3 206.0, 1685.0 224.9, 1686.3 274.9 M1684.4 189.4 C1684.1 213.8, 1683.5 235.8, 1685.2 273.8" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1683.4 273.6 C1684.6 270.0, 1681.1 269.7, 1677.9 259.9" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1685.3 272.9 C1685.5 272.2, 1687.0 267.2, 1690.9 261.5" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1863.7 191.2 C1837.1 207.5, 1809.7 222.2, 1727.5 274.2 M1864.5 189.3 C1816.7 218.6, 1770.0 248.1, 1726.1 273.1" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1725.4 274.2 C1727.1 271.4, 1728.7 268.1, 1733.8 260.7" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M1727.3 273.5 C1729.5 272.8, 1732.2 272.4, 1741.0 272.8" stroke="#1e1e1e" stroke-width="1.8" fill="none"/>
+<path d="M2139.4 158.4 C2141.3 177.8, 2141.1 198.4, 2141.6 257.5 M2138.9 159.1 C2139.6 179.6, 2139.3 200.8, 2141.6 258.2" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2140.2 258.8 C2139.2 256.1, 2137.4 252.1, 2133.1 245.6" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2139.4 258.1 C2142.8 255.5, 2143.2 252.2, 2146.2 244.3" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1624.7 283.2 C1643.4 283.9, 1666.3 284.2, 1726.4 282.7 M1624.6 284.7 C1652.1 284.5, 1679.8 284.0, 1726.2 283.6 M1725.8 283.5 C1724.5 301.9, 1727.4 319.5, 1726.5 326.9 M1725.5 283.4 C1726.2 297.4, 1726.7 310.4, 1725.9 328.6 M1727.0 329.1 C1691.4 329.9, 1656.5 330.0, 1622.5 329.0 M1726.2 327.8 C1697.6 328.4, 1671.3 328.4, 1623.6 327.9 M1622.3 327.8 C1625.3 314.7, 1623.4 302.5, 1623.1 283.5 M1623.8 328.8 C1623.8 319.6, 1623.0 309.4, 1624.6 284.6" stroke="#364fc7" stroke-width="1.6" fill="none"/>
+<text x="1675" y="310.49999999999994" font-size="16.8" fill="#364fc7" text-anchor="middle">FX Importer</text>
+<rect x="1982.4" y="266" width="134" height="50" rx="2" fill="none" stroke="#364fc7" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M1982.5 265.8 C1982.5 265.8, 1982.5 265.8, 1982.5 265.8 M1982.5 265.8 C1982.5 265.8, 1982.5 265.8, 1982.5 265.8 M1980.6 280.0 C1985.4 276.1, 1991.5 271.4, 1995.0 264.4 M1981.9 280.5 C1986.1 274.8, 1991.9 268.0, 1994.0 266.5 M1983.1 292.5 C1986.9 288.2, 1993.7 280.2, 2006.3 265.6 M1982.4 293.5 C1987.3 287.1, 1992.7 281.5, 2006.3 266.8 M1982.3 307.5 C1995.6 292.4, 2008.9 275.0, 2016.5 266.5 M1983.4 307.7 C1993.7 293.7, 2004.0 281.3, 2017.4 265.7 M1988.4 315.3 C1999.9 299.1, 2017.4 282.6, 2028.7 265.6 M1986.1 315.9 C2003.4 296.6, 2021.7 276.2, 2030.4 266.6 M2000.2 314.0 C2006.4 305.9, 2016.3 295.5, 2043.4 267.1 M1998.9 315.8 C2009.7 302.8, 2022.5 289.7, 2041.5 266.5 M2011.9 314.7 C2019.4 304.1, 2028.9 292.0, 2053.4 266.6 M2010.3 315.8 C2021.0 303.0, 2032.8 289.8, 2053.5 265.3 M2023.9 314.9 C2033.4 303.2, 2044.9 292.9, 2066.1 267.2 M2022.7 316.2 C2032.9 304.1, 2043.7 292.4, 2066.2 265.0 M2035.6 314.9 C2046.5 301.3, 2060.0 286.6, 2077.6 265.7 M2033.4 316.3 C2042.9 305.1, 2052.9 295.4, 2078.2 265.8 M2047.3 317.1 C2058.8 301.7, 2071.5 286.5, 2090.3 265.8 M2045.4 316.1 C2059.3 299.7, 2072.7 285.2, 2090.1 266.1 M2056.9 314.7 C2071.8 300.8, 2085.6 285.5, 2100.9 264.3 M2057.4 316.1 C2069.7 302.1, 2081.8 288.1, 2100.8 266.1 M2069.6 317.2 C2081.6 303.2, 2095.2 285.6, 2112.0 267.5 M2069.6 315.8 C2086.2 296.8, 2102.5 278.9, 2113.8 265.7 M2083.1 316.6 C2096.4 298.6, 2109.3 285.1, 2117.9 277.0 M2082.3 316.4 C2091.9 304.0, 2102.4 292.5, 2116.3 276.3 M2094.5 317.1 C2097.9 308.9, 2106.1 303.7, 2116.6 290.8 M2093.3 316.4 C2099.8 309.8, 2104.2 303.4, 2117.0 289.4 M2106.6 315.7 C2109.0 313.4, 2113.2 308.0, 2117.8 304.4 M2105.3 315.9 C2108.9 311.7, 2112.9 307.6, 2117.3 303.5" stroke="#a5b8f5" stroke-width="0.8" fill="none"/>
+<text x="2049.4" y="295.8" font-size="17.9" fill="#364fc7" text-anchor="middle">ONNX to Torch</text>
+<path d="M2136.2 268.7 C2194.1 269.4, 2253.6 268.4, 2426.4 267.6 M2136.8 267.5 C2227.5 269.1, 2317.7 269.3, 2426.5 267.3 M2426.1 268.0 C2427.5 278.1, 2428.0 287.8, 2426.6 317.0 M2427.3 267.8 C2428.0 279.9, 2426.7 290.8, 2427.8 315.5 M2426.7 316.5 C2317.2 317.7, 2210.1 317.0, 2135.9 316.2 M2427.4 315.6 C2363.4 315.2, 2298.5 316.2, 2136.8 316.0 M2137.8 315.3 C2137.3 303.5, 2135.9 287.2, 2137.3 268.9 M2137.4 316.8 C2137.6 299.5, 2137.7 283.7, 2136.8 268.6" stroke="#1e1e1e" stroke-width="1.6" fill="none"/>
+<text x="2282.2" y="296.8" font-size="17.9" fill="#1e1e1e" text-anchor="middle">ONNX importer + Shape Inference</text>
+<path d="M2137.3 292.0 C2132.6 292.7, 2130.6 292.5, 2118.5 293.4 M2136.0 292.4 C2131.0 292.3, 2124.4 292.1, 2117.9 292.6" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2118.5 291.3 C2122.2 290.9, 2123.5 290.2, 2133.0 286.0" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2117.8 290.6 C2120.6 292.8, 2124.4 295.3, 2131.1 297.1" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1978.9 290.6 C1928.3 300.1, 1873.6 312.6, 1716.6 342.6 M1980.9 290.2 C1875.1 309.5, 1770.3 330.2, 1717.3 342.0" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1717.3 341.9 C1718.3 341.4, 1721.5 339.7, 1729.7 332.9" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1716.6 341.2 C1720.0 343.3, 1723.4 342.1, 1730.2 346.5" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1680.3 329.6 C1684.3 331.0, 1689.3 332.4, 1703.4 343.1 M1681.5 328.1 C1687.2 331.3, 1694.0 335.5, 1704.0 342.4" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1704.9 343.5 C1700.8 341.9, 1698.1 341.0, 1689.6 339.4" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1704.1 342.8 C1703.3 339.3, 1701.7 337.2, 1697.2 330.9" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<text x="2008" y="250" font-size="16.8" fill="#e8710a" text-anchor="middle">github.com/llvm/torch-mlir</text>
+<line x1="1454.4" y1="347" x2="1931.2" y2="347" stroke="#364fc7" stroke-width="2.4" stroke-dasharray="11 7"/>
+<text x="1944" y="340" font-size="16.8" fill="#e8710a" text-anchor="start">torch-mlir "frontend"</text>
+<text x="1944" y="366" font-size="16.8" fill="#e8710a" text-anchor="start">torch-mlir "backend"</text>
+<path d="M1576.8 354.8 C1615.2 357.5, 1653.5 355.3, 1768.7 355.4 M1578.4 355.9 C1640.1 356.9, 1702.7 355.7, 1768.9 356.5 M1768.0 354.6 C1768.8 376.3, 1768.3 395.4, 1770.7 408.3 M1768.8 355.8 C1768.8 372.7, 1769.5 389.7, 1770.3 408.8 M1771.2 406.8 C1706.6 408.1, 1642.4 409.5, 1577.9 408.2 M1770.4 408.1 C1696.4 408.8, 1623.3 409.5, 1578.4 408.3 M1578.9 408.3 C1578.4 387.9, 1579.4 371.5, 1575.9 356.8 M1577.9 408.8 C1578.1 389.5, 1577.4 370.0, 1577.5 356.5" stroke="#d9480f" stroke-width="1.6" fill="none"/>
+<text x="1673.6" y="378.14" font-size="19" fill="#d9480f" text-anchor="middle">Torch Dialect</text>
+<text x="1673.6" y="397.08" font-size="15.7" fill="#d9480f" text-anchor="middle">(Partitioned Graphs)</text>
+<path d="M1599.8 447.5 C1633.5 447.4, 1664.4 446.2, 1757.8 447.5 M1600.9 445.3 C1655.2 447.1, 1709.0 447.2, 1757.3 446.3 M1759.2 444.8 C1756.1 456.6, 1756.3 467.6, 1758.2 501.4 M1757.9 446.0 C1757.7 467.1, 1757.5 489.3, 1757.8 500.2 M1758.3 500.4 C1703.2 501.6, 1649.8 498.9, 1601.8 501.6 M1758.4 500.8 C1702.7 499.3, 1646.1 499.7, 1602.3 499.5 M1600.5 498.3 C1601.8 485.7, 1601.3 472.7, 1602.2 447.6 M1601.2 500.8 C1602.4 481.2, 1602.2 464.5, 1601.0 446.5" stroke="#d9480f" stroke-width="1.6" fill="none"/>
+<text x="1679.6" y="467.22" font-size="19" fill="#d9480f" text-anchor="middle">LinAlg, Arith,</text>
+<text x="1679.6" y="488.98" font-size="19" fill="#d9480f" text-anchor="middle">Tensor, SCF</text>
+<path d="M1674.3 409.6 C1672.0 415.8, 1675.0 422.7, 1674.8 444.1 M1673.2 409.4 C1674.4 422.1, 1673.8 434.6, 1673.6 444.0" stroke="#9c36b5" stroke-width="1.8" fill="none"/>
+<path d="M1673.4 443.7 C1672.5 440.5, 1670.7 438.4, 1666.5 429.3" stroke="#9c36b5" stroke-width="1.8" fill="none"/>
+<path d="M1672.6 443.0 C1676.1 440.0, 1676.5 438.6, 1679.6 430.9" stroke="#9c36b5" stroke-width="1.8" fill="none"/>
+<path d="M1674.8 503.3 C1673.1 506.9, 1671.9 510.0, 1674.4 520.4 M1674.2 502.2 C1672.7 506.1, 1672.9 510.4, 1673.0 520.4" stroke="#d9480f" stroke-width="1.8" fill="none"/>
+<path d="M1673.7 521.3 C1673.2 518.5, 1670.8 516.0, 1666.3 508.4" stroke="#d9480f" stroke-width="1.8" fill="none"/>
+<path d="M1673.0 520.6 C1674.0 518.0, 1676.7 516.2, 1679.3 507.3" stroke="#d9480f" stroke-width="1.8" fill="none"/>
+<path d="M994.4 522.4 C1278.2 524.0, 1560.3 524.9, 2408.2 522.4 M995.1 523.0 C1414.2 525.3, 1834.0 525.3, 2408.2 523.2" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<text x="1001.6" y="552" font-size="20.2" fill="#6741d9" text-anchor="start">VAI Compiler</text>
+<rect x="976" y="568" width="578" height="172" rx="26" fill="none" stroke="#0c6fbd" stroke-width="2"/>
+<rect x="1020.8" y="606" width="154" height="84" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="1097.8" y="652.8" font-size="17.9" fill="#6741d9" text-anchor="middle">Direct Codegen</text>
+<rect x="1326.4" y="606" width="184" height="84" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="1418.4" y="642.56" font-size="17.9" fill="#6741d9" text-anchor="middle">uKernel Ops &amp;</text>
+<text x="1418.4" y="663.04" font-size="17.9" fill="#6741d9" text-anchor="middle">MLOpLib Subgraphs</text>
+<path d="M1304.7 527.3 C1267.2 540.3, 1233.5 558.9, 1129.4 603.7 M1304.0 525.4 C1248.8 551.9, 1191.7 575.9, 1126.9 603.3" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1127.6 603.2 C1129.7 601.5, 1132.7 599.8, 1137.2 591.4" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1126.8 602.5 C1131.8 603.3, 1132.9 601.8, 1142.9 604.2" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1308.2 524.5 C1328.9 539.9, 1352.1 553.6, 1419.7 599.0 M1306.2 525.2 C1349.0 553.7, 1393.2 581.4, 1418.6 598.6" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1418.5 599.8 C1416.0 597.5, 1413.5 597.1, 1402.7 595.5" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1417.8 599.1 C1415.9 597.7, 1414.6 593.2, 1410.2 586.9" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1096.0 691.3 C1133.7 702.1, 1169.8 709.7, 1277.8 737.3 M1097.9 692.8 C1141.6 704.0, 1186.3 715.4, 1276.4 738.7" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1277.3 736.7 C1272.4 738.5, 1272.2 738.5, 1260.8 741.6" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1276.6 738.7 C1274.2 735.6, 1271.7 734.1, 1264.7 728.6" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1407.1 696.1 C1386.4 702.7, 1362.8 712.5, 1293.4 736.5 M1407.7 696.6 C1372.1 708.0, 1336.0 721.4, 1293.5 738.1" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1293.7 737.3 C1294.3 736.9, 1295.9 733.9, 1304.8 728.1" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1292.9 736.6 C1296.2 738.7, 1298.6 738.8, 1307.1 738.5" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<text x="1284.8" y="764" font-size="19" fill="#6741d9" text-anchor="middle">XCLBIN</text>
+<path d="M982.0 779.3 C1096.2 780.0, 1211.5 780.3, 1553.7 779.5 M982.5 779.1 C1196.2 779.5, 1410.3 779.1, 1553.6 778.7" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<text x="1748.8000000000002" y="552" font-size="20.2" fill="#6741d9" text-anchor="start">GPU Compiler</text>
+<rect x="1723.2" y="568" width="460" height="172" rx="26" fill="none" stroke="#0c6fbd" stroke-width="2"/>
+<rect x="1768" y="606" width="154" height="84" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="1845" y="652.8" font-size="17.9" fill="#6741d9" text-anchor="middle">Direct Codegen</text>
+<rect x="2009.6000000000001" y="602" width="154" height="92" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="2086.6000000000004" y="623.7" font-size="16.8" fill="#6741d9" text-anchor="middle">rocMLIR based</text>
+<text x="2086.6000000000004" y="642.9000000000001" font-size="16.8" fill="#6741d9" text-anchor="middle">HIPBLAS</text>
+<text x="2086.6000000000004" y="662.1000000000001" font-size="16.8" fill="#6741d9" text-anchor="middle">Triton</text>
+<text x="2086.6000000000004" y="681.3000000000002" font-size="16.8" fill="#6741d9" text-anchor="middle">TurbineKernels</text>
+<path d="M1969.4 525.9 C1952.2 540.8, 1931.6 558.0, 1876.4 602.9 M1971.8 525.8 C1932.8 556.5, 1895.0 587.1, 1875.4 602.2" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1875.5 602.2 C1877.5 599.1, 1877.7 598.6, 1881.0 588.5" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1874.8 604.2 C1877.5 603.1, 1881.8 602.5, 1889.4 599.7" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1972.9 526.7 C1997.3 541.2, 2017.8 556.9, 2087.6 598.2 M1973.9 525.6 C2003.5 545.2, 2031.9 564.6, 2086.3 599.3" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2087.5 598.8 C2082.8 598.3, 2080.9 596.7, 2070.6 597.7" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2086.7 598.1 C2085.3 595.7, 2084.6 592.9, 2078.1 586.3" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1844.2 693.5 C1865.9 699.7, 1889.6 709.5, 1959.1 736.4 M1845.7 691.4 C1882.1 706.5, 1918.9 722.0, 1957.5 737.7" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1957.0 738.4 C1955.2 739.0, 1952.8 737.5, 1942.0 739.0" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1958.9 737.7 C1957.3 736.1, 1952.9 733.1, 1947.4 726.5" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M2076.3 694.7 C2055.4 703.6, 2035.3 711.9, 1974.7 739.3 M2076.4 695.2 C2037.2 713.1, 1996.7 728.4, 1974.6 738.8" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1973.4 739.0 C1977.0 734.9, 1979.2 733.4, 1985.8 727.0" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<path d="M1975.3 738.3 C1976.4 739.4, 1979.3 738.2, 1988.6 737.2" stroke="#364fc7" stroke-width="1.8" fill="none"/>
+<text x="1966.4" y="764" font-size="19" fill="#6741d9" text-anchor="middle">hsaco / SPIR-V</text>
+<path d="M1729.7 778.8 C1864.6 778.2, 1999.4 777.9, 2403.2 779.2 M1729.9 779.3 C1899.6 778.6, 2069.3 778.3, 2403.0 779.0" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="968" y="794" width="622" height="88" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="982" y="819" font-size="17.9" fill="#6741d9" text-anchor="start">SHARK Runtime / XRT</text>
+<rect x="1272" y="800" width="304" height="28" rx="14" fill="#8c9eff" stroke="#748ffc" stroke-width="1.8"/>
+<text x="1286" y="819" font-size="14.6" fill="#1e1e1e" text-anchor="start">Execution Schedule</text>
+<rect x="1432" y="803" width="138" height="22" rx="11" fill="#1a237e" stroke="#1a237e" stroke-width="1.8"/>
+<text x="1501" y="818.5" font-size="14.6" fill="#fff" text-anchor="middle">Compiled Objects</text>
+<rect x="982" y="834" width="594" height="42" rx="21" fill="#8ecbe8" stroke="#8ecbe8" stroke-width="1.8"/>
+<text x="1008" y="861" font-size="20.2" fill="#1e1e1e" text-anchor="start">Distributed Runtime</text>
+<rect x="1232" y="837" width="336" height="36" rx="18" fill="#ffa8a8" stroke="#ff8787" stroke-width="1.8"/>
+<text x="1400" y="852" font-size="14" fill="#1e1e1e" text-anchor="middle">Distributed Scheduler, Optimizer,</text>
+<text x="1400" y="867" font-size="14" fill="#1e1e1e" text-anchor="middle">Collectives, Dataflow, Sparse Communication</text>
+<rect x="1734.4" y="794" width="640" height="88" rx="2" fill="none" stroke="#6741d9" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="1748.4" y="819" font-size="17.9" fill="#6741d9" text-anchor="start">SHARK Runtime / HIP / Vulkan / CPU</text>
+<rect x="2056.4" y="800" width="304" height="28" rx="14" fill="#8c9eff" stroke="#748ffc" stroke-width="1.8"/>
+<text x="2070.4" y="819" font-size="14.6" fill="#1e1e1e" text-anchor="start">Execution Schedule</text>
+<rect x="2216.4" y="803" width="138" height="22" rx="11" fill="#1a237e" stroke="#1a237e" stroke-width="1.8"/>
+<text x="2285.4" y="818.5" font-size="14.6" fill="#fff" text-anchor="middle">Compiled Objects</text>
+<rect x="1748.4" y="834" width="612" height="42" rx="21" fill="#8ecbe8" stroke="#8ecbe8" stroke-width="1.8"/>
+<text x="1774.4" y="861" font-size="20.2" fill="#1e1e1e" text-anchor="start">Distributed Runtime</text>
+<rect x="2016.4" y="837" width="336" height="36" rx="18" fill="#ffa8a8" stroke="#ff8787" stroke-width="1.8"/>
+<text x="2184.4" y="852" font-size="14" fill="#1e1e1e" text-anchor="middle">Distributed Scheduler, Optimizer,</text>
+<text x="2184.4" y="867" font-size="14" fill="#1e1e1e" text-anchor="middle">Collectives, Dataflow, Sparse Communication</text>
+<rect x="1384" y="930" width="124" height="42" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2"/>
+<text x="1446" y="957" font-size="19" fill="#0c6fbd" text-anchor="middle">Vulkan</text>
+<rect x="1390" y="988" width="112" height="46" rx="2" fill="none" stroke="#0b7a5b" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="1446" y="1005.9" font-size="16.8" fill="#0b7a5b" text-anchor="middle">GPU/RDNA</text>
+<text x="1446" y="1025.1000000000001" font-size="16.8" fill="#0b7a5b" text-anchor="middle">Backends</text>
+<rect x="1544" y="930" width="124" height="42" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2"/>
+<text x="1606" y="957" font-size="19" fill="#0c6fbd" text-anchor="middle">llvm-CPU</text>
+<rect x="1550" y="988" width="112" height="46" rx="2" fill="none" stroke="#0b7a5b" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="1606" y="1005.9" font-size="16.8" fill="#0b7a5b" text-anchor="middle">CPU</text>
+<text x="1606" y="1025.1000000000001" font-size="16.8" fill="#0b7a5b" text-anchor="middle">Backends</text>
+<rect x="1726.4" y="930" width="124" height="42" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2"/>
+<text x="1788.4" y="957" font-size="19" fill="#0c6fbd" text-anchor="middle">AIE</text>
+<rect x="1732.4" y="988" width="112" height="46" rx="2" fill="none" stroke="#0b7a5b" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="1788.4" y="1005.9" font-size="16.8" fill="#0b7a5b" text-anchor="middle">Accelerator</text>
+<text x="1788.4" y="1025.1000000000001" font-size="16.8" fill="#0b7a5b" text-anchor="middle">Backends</text>
+<text x="1888" y="975" font-size="17.9" fill="#e8710a" text-anchor="start">Hardware Backend</text>
+<text x="1888" y="996" font-size="17.9" fill="#e8710a" text-anchor="start">Low Level Runtime</text>
+</g>
+<g id="skainet"><title>SKaiNET (Kotlin Multiplatform)</title>
+<rect x="22" y="72" width="792" height="828" rx="24" fill="none" stroke="#343a40" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="44" y="102" font-size="22.4" fill="#343a40" text-anchor="start">SKaiNET (Kotlin Multiplatform)</text>
+<text x="792" y="100" font-size="14.6" fill="#e8710a" text-anchor="end">github.com/SKaiNET-developers/SKaiNET</text>
+<rect x="226" y="120" width="340" height="60" fill="#f1f3f5"/>
+<path d="M225.4 119.1 C295.2 120.1, 363.0 120.3, 566.7 119.4 M225.5 120.1 C319.1 120.3, 411.8 120.7, 565.9 119.9 M564.2 119.3 C565.8 133.2, 565.6 143.8, 565.9 180.0 M566.4 120.7 C566.5 139.7, 565.3 158.2, 566.0 180.2 M566.3 180.7 C469.7 179.5, 374.5 181.0, 225.2 180.0 M566.5 180.0 C451.0 179.9, 336.7 179.5, 226.4 180.5 M224.4 180.5 C225.0 155.2, 225.4 133.5, 226.7 120.7 M225.1 180.7 C226.2 162.7, 225.3 143.8, 226.3 120.1" stroke="#343a40" stroke-width="1.6" fill="none"/>
+<text x="396" y="146.1" font-size="21.3" fill="#343a40" text-anchor="middle">Model in Kotlin DSL</text>
+<text x="396" y="166.66" font-size="16.8" fill="#343a40" text-anchor="middle">sequential { }  |  dag { }</text>
+<rect x="44" y="126" width="140" height="48" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="114" y="146" font-size="16.8" fill="#0c6fbd" text-anchor="middle">GGUF</text>
+<text x="114" y="165" font-size="16.8" fill="#0c6fbd" text-anchor="middle">SafeTensors</text>
+<path d="M184.2 151.3 C193.0 149.6, 199.7 150.9, 221.6 151.3 M185.6 149.5 C196.6 150.1, 206.9 150.2, 223.3 149.7" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M223.5 150.2 C221.1 150.2, 217.6 153.2, 209.0 156.0" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M222.8 149.5 C219.5 149.9, 218.6 148.4, 209.8 142.7" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<rect x="650" y="126" width="140" height="48" rx="12" fill="none" stroke="#0c6fbd" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="720" y="156" font-size="17.9" fill="#0c6fbd" text-anchor="middle">ONNX</text>
+<rect x="226" y="216" width="340" height="60" fill="#f1f3f5"/>
+<path d="M225.1 215.0 C294.5 215.5, 361.6 216.0, 564.8 216.3 M226.3 215.5 C348.0 216.2, 470.0 216.4, 565.7 216.5 M566.1 216.2 C566.2 234.2, 564.9 249.5, 567.3 276.4 M565.7 215.6 C566.0 238.8, 566.6 263.1, 565.7 275.7 M566.5 276.2 C448.5 277.4, 332.6 275.2, 224.8 275.1 M565.4 275.7 C483.6 275.9, 401.7 276.1, 226.3 275.4 M225.4 275.5 C225.7 256.1, 227.0 236.5, 225.2 215.9 M225.9 276.7 C225.1 254.9, 225.9 233.6, 226.1 216.1" stroke="#343a40" stroke-width="1.6" fill="none"/>
+<text x="396" y="241.79999999999998" font-size="20.2" fill="#343a40" text-anchor="middle">ExecutionContext in scope</text>
+<text x="396" y="262.02" font-size="16.8" fill="#343a40" text-anchor="middle">one model, one TensorOps surface</text>
+<path d="M397.2 183.1 C394.4 188.2, 396.4 196.1, 395.3 212.1 M396.8 182.5 C395.5 193.0, 395.4 204.7, 396.0 213.6" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<path d="M396.1 213.1 C394.8 209.7, 394.9 206.2, 390.2 200.2" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<path d="M395.4 212.4 C398.3 209.1, 398.0 206.4, 403.2 199.1" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<path d="M338.2 276.3 C313.4 292.9, 288.7 304.2, 209.0 345.3 M340.0 278.3 C308.2 294.8, 277.2 311.8, 209.3 346.9" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M210.5 347.7 C212.5 345.0, 212.5 341.5, 219.2 335.5" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M209.8 347.0 C212.1 346.7, 215.8 346.1, 225.8 345.3" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M450.7 277.1 C480.6 291.5, 509.3 305.8, 590.6 348.2 M451.1 278.1 C495.5 299.6, 538.4 321.3, 592.5 346.3" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M592.9 345.7 C587.7 345.7, 585.0 346.7, 576.8 346.2" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M592.1 347.7 C589.8 345.5, 588.1 342.4, 583.0 334.2" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<text x="44" y="326" font-size="23.5" fill="#2b8a3e" text-anchor="start">1  DIRECT EXEC</text>
+<text x="764" y="326" font-size="23.5" fill="#c2255c" text-anchor="end">2  COMPILE</text>
+</g>
+<g id="skainet-direct-exec"><title>SKaiNET leg 1: direct (eager) execution</title>
+<rect x="44" y="350" width="316" height="58" fill="#ebfbee"/>
+<path d="M43.4 350.0 C108.2 349.3, 171.5 349.2, 358.8 350.3 M44.1 349.9 C161.9 349.9, 278.7 350.3, 359.8 350.3 M359.5 348.9 C359.1 362.9, 360.4 379.1, 359.4 407.8 M360.6 349.6 C360.1 366.6, 359.1 382.3, 359.7 407.3 M359.6 406.9 C265.9 408.1, 170.0 407.4, 44.2 407.0 M359.8 408.0 C297.0 407.3, 233.1 406.9, 43.9 407.6 M44.1 408.5 C44.5 397.1, 44.6 383.2, 45.0 349.9 M44.0 408.7 C43.9 384.9, 43.9 361.7, 44.5 350.0" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="375.44" font-size="20.2" fill="#2b8a3e" text-anchor="middle">CpuExecutionContext</text>
+<text x="202" y="394.72" font-size="15.7" fill="#2b8a3e" text-anchor="middle">ctx.ops.matmul(a, b) runs now</text>
+<rect x="44" y="450" width="316" height="58" fill="#ebfbee"/>
+<path d="M42.7 449.3 C106.7 449.7, 169.9 450.3, 359.5 449.3 M44.3 449.5 C168.3 450.4, 292.8 450.5, 360.1 450.1 M359.1 449.1 C358.5 466.8, 360.4 481.4, 358.9 508.8 M360.0 449.8 C359.2 470.6, 359.2 489.4, 359.2 508.5 M359.0 508.0 C260.3 509.2, 160.3 508.2, 44.1 508.0 M359.8 508.5 C240.7 508.2, 121.8 508.9, 43.9 508.3 M45.3 506.5 C43.9 492.5, 42.5 475.1, 43.7 450.6 M43.3 508.7 C43.6 487.3, 44.0 466.0, 44.0 449.9" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="475.44" font-size="20.2" fill="#2b8a3e" text-anchor="middle">DefaultCpuOps + KernelRegistry</text>
+<text x="202" y="494.72" font-size="15.7" fill="#2b8a3e" text-anchor="middle">picks the best kernel per op</text>
+<rect x="44" y="550" width="316" height="190" rx="16" fill="#ebfbee" stroke="#2b8a3e" stroke-width="2"/>
+<text x="202" y="577" font-size="20.2" fill="#2b8a3e" text-anchor="middle">Kernel providers (CPU)</text>
+<rect x="62" y="590" width="280" height="29" fill="#fff"/>
+<path d="M62.5 591.3 C118.6 590.1, 174.4 591.5, 342.3 590.9 M62.5 590.3 C121.7 588.6, 181.8 589.7, 342.4 589.9 M340.7 589.3 C343.3 598.8, 342.2 607.1, 340.3 617.2 M341.3 590.0 C342.6 596.9, 341.7 602.6, 342.5 618.9 M343.0 620.2 C248.7 618.8, 156.6 620.0, 62.0 620.1 M341.8 618.8 C243.6 618.9, 144.3 618.2, 61.8 618.6 M60.8 619.0 C61.2 606.2, 61.9 596.3, 60.4 591.3 M62.4 619.7 C62.0 610.0, 61.1 599.9, 61.5 589.9" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="608.85" font-size="16.2" fill="#2b8a3e" text-anchor="middle">Panama Vector API   (JVM)</text>
+<rect x="62" y="626" width="280" height="29" fill="#fff"/>
+<path d="M61.8 626.6 C117.0 624.1, 175.4 626.3, 343.2 625.8 M61.4 625.8 C128.7 626.5, 194.6 625.8, 341.3 625.8 M340.3 625.5 C342.3 634.6, 341.8 644.5, 343.4 654.3 M342.5 626.2 C341.8 633.3, 341.8 641.7, 341.9 654.3 M342.3 654.7 C243.6 656.0, 148.0 654.1, 61.9 654.5 M341.9 655.4 C249.6 655.7, 157.6 656.2, 61.8 655.4 M62.0 656.6 C60.6 646.0, 63.3 640.9, 62.8 624.4 M61.7 655.7 C62.2 647.4, 61.8 638.1, 62.8 625.9" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="644.85" font-size="16.2" fill="#2b8a3e" text-anchor="middle">Native C: FFM / JNI / cinterop</text>
+<rect x="62" y="662" width="280" height="29" fill="#fff"/>
+<path d="M61.0 661.9 C118.2 663.2, 173.7 663.4, 341.2 660.7 M61.7 661.3 C134.2 663.0, 205.9 661.9, 341.6 661.6 M343.5 661.8 C341.6 670.4, 341.7 681.8, 342.8 691.3 M341.9 662.4 C341.0 671.4, 341.9 682.6, 341.4 691.5 M341.7 691.9 C241.3 690.5, 139.4 691.0, 61.8 691.6 M341.9 690.6 C257.0 691.6, 171.0 690.4, 61.7 690.7 M63.1 690.5 C63.6 679.9, 61.2 670.2, 61.5 661.1 M62.8 691.7 C62.5 683.0, 62.5 676.3, 62.3 661.9" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="680.85" font-size="16.2" fill="#2b8a3e" text-anchor="middle">Wasm SIMD128   (browser)</text>
+<rect x="62" y="698" width="280" height="29" fill="#fff"/>
+<path d="M62.9 697.1 C119.3 697.2, 174.7 698.2, 342.1 698.3 M61.9 698.1 C139.8 697.2, 218.6 697.1, 341.9 697.4 M343.1 698.0 C340.8 706.3, 341.6 719.1, 342.3 728.3 M341.2 698.5 C342.3 703.7, 342.4 710.1, 342.7 726.9 M341.0 726.4 C236.2 727.7, 130.9 727.8, 61.7 725.9 M341.9 727.2 C263.0 726.0, 184.3 726.1, 61.7 727.4 M60.7 728.1 C62.7 719.6, 62.3 714.7, 60.2 697.8 M62.1 727.7 C62.7 720.3, 61.4 714.5, 61.8 697.9" stroke="#2b8a3e" stroke-width="1.6" fill="none"/>
+<text x="202" y="716.85" font-size="16.2" fill="#2b8a3e" text-anchor="middle">Scalar Kotlin   (all targets)</text>
+<path d="M202.2 411.6 C201.6 416.9, 200.3 423.0, 203.2 446.0 M202.2 409.5 C201.1 421.4, 201.6 431.9, 202.3 446.1" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M201.4 447.5 C201.5 443.3, 199.2 440.3, 194.9 434.1" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M200.6 446.8 C202.4 445.4, 205.1 440.5, 207.9 433.1" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M202.7 508.8 C202.6 518.3, 200.7 523.7, 202.8 545.2 M201.3 509.4 C201.4 523.3, 202.8 536.4, 201.6 547.2" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M201.8 548.1 C199.5 544.4, 199.4 540.9, 194.6 533.6" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M201.0 547.4 C203.1 543.8, 205.2 541.0, 207.7 532.5" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M203.2 741.6 C202.6 777.5, 200.0 815.4, 202.5 927.1 M202.3 741.2 C202.0 783.4, 202.4 825.3, 202.7 925.5" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M202.2 925.0 C200.3 924.3, 199.7 920.4, 197.1 912.0" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<path d="M201.4 927.0 C203.9 923.8, 205.6 920.6, 207.4 910.9" stroke="#2b8a3e" stroke-width="2.4" fill="none"/>
+<rect x="62" y="776" width="280" height="62" rx="2" fill="#fff" stroke="#2b8a3e" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="202" y="802.07" font-size="16.2" fill="#2b8a3e" text-anchor="middle">no MLIR, no .vmfb, no IREE runtime</text>
+<text x="202" y="820.63" font-size="16.2" fill="#2b8a3e" text-anchor="middle">in-process, op by op</text>
+<rect x="44" y="930" width="316" height="42" rx="12" fill="#ebfbee" stroke="#2b8a3e" stroke-width="2"/>
+<text x="202" y="957" font-size="19" fill="#2b8a3e" text-anchor="middle">Host CPU</text>
+<rect x="44" y="988" width="316" height="46" rx="2" fill="none" stroke="#0b7a5b" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="202" y="1005.9" font-size="16.8" fill="#0b7a5b" text-anchor="middle">JVM, Android, iOS, macOS,</text>
+<text x="202" y="1025.1000000000001" font-size="16.8" fill="#0b7a5b" text-anchor="middle">Linux, JS, Wasm</text>
+</g>
+<g id="skainet-compile"><title>SKaiNET leg 2: compile via StableHLO and IREE</title>
+<rect x="448" y="350" width="316" height="58" fill="#fff0f6"/>
+<path d="M446.7 350.2 C510.4 348.9, 574.1 349.2, 764.1 350.2 M447.6 350.5 C540.4 351.3, 632.5 351.4, 764.0 350.4 M764.5 348.6 C765.4 366.9, 765.2 387.6, 762.4 408.7 M764.1 350.6 C764.6 368.1, 763.0 384.8, 764.7 407.5 M764.7 408.6 C657.2 407.3, 552.3 409.0, 449.2 407.0 M764.3 408.5 C688.5 408.8, 612.0 408.4, 447.3 407.4 M447.4 406.5 C449.3 390.3, 447.7 372.0, 447.9 349.8 M448.3 408.7 C449.0 394.3, 448.7 379.7, 448.1 349.8" stroke="#c2255c" stroke-width="1.6" fill="none"/>
+<text x="606" y="375.44" font-size="20.2" fill="#c2255c" text-anchor="middle">RecordingExecutionContext</text>
+<text x="606" y="394.72" font-size="15.7" fill="#c2255c" text-anchor="middle">forExport(): ops go on a tape</text>
+<rect x="448" y="450" width="316" height="58" fill="#fff0f6"/>
+<path d="M448.5 449.6 C511.5 449.3, 575.0 450.3, 764.9 449.2 M447.8 450.1 C546.8 449.4, 646.6 449.2, 764.3 450.3 M764.1 448.9 C764.8 470.9, 765.2 490.0, 765.4 509.7 M763.5 450.7 C763.7 472.2, 763.1 493.6, 764.2 508.7 M764.1 507.2 C651.6 508.4, 542.6 507.3, 449.1 508.0 M764.3 507.8 C695.5 507.2, 628.4 506.7, 448.6 508.0 M448.5 508.1 C448.7 485.7, 449.2 463.9, 446.7 450.5 M447.6 508.7 C446.9 494.9, 447.0 484.0, 447.6 449.8" stroke="#c2255c" stroke-width="1.6" fill="none"/>
+<text x="606" y="475.44" font-size="20.2" fill="#c2255c" text-anchor="middle">ComputeGraph (DAG)</text>
+<text x="606" y="494.72" font-size="15.7" fill="#c2255c" text-anchor="middle">+ graph optimization passes</text>
+<rect x="520" y="550" width="244" height="58" fill="#fff0f6"/>
+<path d="M519.7 548.8 C567.4 549.5, 619.2 551.5, 762.9 550.9 M520.0 549.5 C602.4 550.0, 683.3 549.3, 764.7 550.2 M763.7 549.1 C764.1 571.2, 765.1 592.3, 764.9 607.1 M764.6 549.1 C763.4 564.7, 763.7 577.5, 763.7 608.2 M763.4 608.4 C675.1 606.9, 586.0 608.1, 521.2 609.2 M764.4 608.4 C668.6 608.0, 573.5 608.6, 520.6 607.3 M521.7 609.6 C520.2 592.7, 519.0 575.4, 521.0 551.2 M520.7 608.7 C519.3 585.8, 519.8 565.1, 519.1 549.8" stroke="#c2255c" stroke-width="1.6" fill="none"/>
+<text x="642" y="575.4399999999999" font-size="20.2" fill="#c2255c" text-anchor="middle">HloGenerator</text>
+<text x="642" y="594.7199999999999" font-size="15.7" fill="#c2255c" text-anchor="middle">emits StableHLO MLIR</text>
+<path d="M604.7 411.2 C605.7 418.7, 605.5 425.9, 605.8 446.6 M606.4 410.6 C606.5 423.3, 606.8 436.9, 605.4 447.0" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M606.9 447.2 C605.6 444.6, 604.1 442.5, 600.5 431.9" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M606.2 446.5 C606.5 444.0, 607.2 442.6, 610.9 433.5" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M641.2 508.4 C642.8 516.4, 641.9 523.0, 641.5 545.9 M641.5 510.4 C642.4 517.8, 641.8 526.6, 642.5 546.3" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M640.6 547.8 C639.6 542.9, 640.2 540.3, 636.3 534.1" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M642.5 547.1 C643.3 545.1, 643.5 540.5, 649.3 533.0" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M781.8 175.4 C782.2 237.0, 781.0 296.7, 781.4 480.2 M782.3 176.2 C780.8 261.6, 780.9 348.5, 781.9 479.3" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M781.1 477.8 C778.8 478.8, 777.3 478.5, 768.1 479.2 M782.5 478.7 C778.0 479.5, 773.6 478.5, 768.2 479.1" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M768.9 479.7 C771.5 476.9, 772.7 476.1, 782.7 472.0" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M768.2 479.0 C769.9 481.5, 773.7 481.2, 780.8 485.8" stroke="#0c6fbd" stroke-width="1.8" fill="none"/>
+<path d="M445.2 478.0 C430.0 480.2, 414.7 479.1, 363.9 478.5" stroke="#343a40" stroke-width="1.8" fill="none" stroke-dasharray="7 6"/>
+<path d="M362.6 480.3 C365.5 477.9, 368.9 476.7, 378.4 474.1" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<path d="M364.5 479.6 C366.6 479.7, 369.9 481.7, 376.5 485.3" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<text x="404" y="464" font-size="15.7" fill="#343a40" text-anchor="middle">replay</text>
+<rect x="448" y="680" width="316" height="60" rx="2" fill="none" stroke="#343a40" stroke-width="1.8" stroke-dasharray="2 6" stroke-linecap="round"/>
+<text x="606" y="705.8399999999999" font-size="17.9" fill="#343a40" text-anchor="middle">SKaiNET-labs (experimental)</text>
+<text x="606" y="724.4399999999999" font-size="15.7" fill="#343a40" text-anchor="middle">Arduino C/C++  |  Minerva MCU</text>
+<path d="M481.7 509.8 C483.7 542.2, 480.6 577.6, 481.5 675.8" stroke="#343a40" stroke-width="1.8" fill="none" stroke-dasharray="7 6"/>
+<path d="M481.0 676.2 C480.2 675.4, 479.2 672.1, 476.3 664.0" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<path d="M482.9 678.2 C483.7 674.8, 485.0 672.3, 489.4 662.9" stroke="#343a40" stroke-width="1.8" fill="none"/>
+<rect x="890" y="440" width="250" height="66" fill="#fff0f6"/>
+<path d="M890.2 440.5 C939.0 440.3, 989.1 441.4, 1139.3 441.3 M890.0 440.7 C964.1 438.8, 1039.1 439.8, 1140.0 440.0 M1139.8 439.3 C1140.5 456.2, 1141.3 472.7, 1138.8 504.4 M1140.7 440.4 C1140.5 452.7, 1140.3 465.9, 1139.6 505.2 M1139.3 505.2 C1081.9 506.7, 1022.4 507.0, 889.1 506.5 M1139.7 505.3 C1044.3 505.9, 948.4 504.6, 889.8 506.6 M889.7 505.1 C889.2 483.5, 890.4 459.8, 891.1 438.9 M889.5 506.7 C889.3 481.7, 890.4 458.9, 889.6 439.6" stroke="#c2255c" stroke-width="1.6" fill="none"/>
+<text x="1015" y="469.44" font-size="20.2" fill="#c2255c" text-anchor="middle">StableHLO Dialect</text>
+<text x="1015" y="488.72" font-size="15.7" fill="#c2255c" text-anchor="middle">model.mlir (+ weights .irpa)</text>
+<path d="M765.2 571.7 C791.1 553.4, 815.2 538.5, 888.3 486.2 M766.4 572.2 C805.7 543.6, 843.2 516.8, 888.4 485.8" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M886.6 485.1 C887.7 487.5, 885.7 489.8, 881.3 498.0" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M888.5 487.1 C884.7 487.5, 881.2 486.0, 872.4 489.6" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M1141.8 473.2 C1233.9 472.7, 1324.8 471.8, 1597.5 472.7 M1141.7 473.0 C1316.4 472.9, 1491.7 472.5, 1597.5 472.6" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M1596.6 472.7 C1594.1 474.1, 1593.2 474.7, 1584.7 480.3" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<path d="M1598.5 472.0 C1595.3 471.2, 1591.5 470.0, 1582.8 467.0" stroke="#c2255c" stroke-width="2.4" fill="none"/>
+<text x="1370" y="440" font-size="19" fill="#c2255c" text-anchor="middle">SKaiNET joins IREE here</text>
+<text x="1370" y="461" font-size="15.7" fill="#c2255c" text-anchor="middle">no torch-mlir: StableHLO is a native IREE input</text>
+<rect x="1524" y="1046" width="164" height="46" rx="10" fill="#fff0f6" stroke="#c2255c" stroke-width="2"/>
+<text x="1606" y="1065" font-size="15.7" fill="#c2255c" text-anchor="middle">SKaiNET exports</text>
+<text x="1606" y="1083" font-size="15.7" fill="#c2255c" text-anchor="middle">tested on llvm-cpu</text>
+</g>
+<g id="legend"><title>Legend</title>
+<rect x="2150" y="920" width="338" height="148" rx="10" fill="none" stroke="#adb5bd" stroke-width="1.4"/>
+<rect x="2166" y="934" width="30" height="20" rx="3" fill="#f1f3f5" stroke="#343a40" stroke-width="1.8"/>
+<text x="2208" y="950" font-size="16.8" fill="#1e1e1e" text-anchor="start">SKaiNET, shared by both legs</text>
+<rect x="2166" y="966" width="30" height="20" rx="3" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.8"/>
+<text x="2208" y="982" font-size="16.8" fill="#1e1e1e" text-anchor="start">SKaiNET direct execution</text>
+<rect x="2166" y="998" width="30" height="20" rx="3" fill="#fff0f6" stroke="#c2255c" stroke-width="1.8"/>
+<text x="2208" y="1014" font-size="16.8" fill="#1e1e1e" text-anchor="start">SKaiNET compile leg</text>
+<rect x="2166" y="1030" width="30" height="20" rx="3" fill="none" stroke="#0c6fbd" stroke-width="1.8"/>
+<text x="2208" y="1046" font-size="16.8" fill="#1e1e1e" text-anchor="start">No tint: original SHARK/IREE</text>
+</g></g></svg>

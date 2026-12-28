@@ -45,6 +45,14 @@ artifacts, before SKaiNET Core changes for it. The scalar decoder matches all of
 Speed, memory and answer quality against Q4_K are **not measured yet**: see the
 [status table](fitq-eval/README.md#status).
 
+### [`shark-iree/`](shark-iree/) — direct execution against compiled, on the SHARK/IREE stack
+
+Asks when SKaiNET's direct CPU execution is the right way to run a model and when the compiled
+way through StableHLO and [IREE](https://iree.dev) is, and how far the compiled way reaches into
+the hardware the SHARK/IREE stack targets. The architecture is mapped and an IREE toolchain check
+is included. **No SKaiNET measurements yet:** see the
+[research questions](shark-iree/README.md#research-questions).
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Individual projects carry their own third-party notices.
