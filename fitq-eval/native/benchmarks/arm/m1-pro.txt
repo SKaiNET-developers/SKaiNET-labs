@@ -1,0 +1,64 @@
+Darwin 27.2.0 arm64
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+machdep.cpu.brand_string: Apple M1 Pro
+hw.memsize: 17179869184
+hw.physicalcpu: 10
+hw.perflevel0.physicalcpu: 8
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Labs 159ad62d150cb331915e059e5dfae05e2c2bde57 | Core 3f4e21cc83daa12f2255952772c1c8b2ce5ebd54
+Per invocation: one warm-up, five measured rounds
+official vectors, scalar     rotated  error at most 2^-22.6 of the largest value
+official vectors, scalar     y        error at most 2^-22.5 of the largest value
+official vectors, neon       rotated  error at most 2^-22.6 of the largest value
+official vectors, neon       y        error at most 2^-22.5 of the largest value
+6 random shapes: scalar, neon agree bit for bit, digest ab203663be260416
+Run 1 threads 1
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               147.9     144.1         9.53        43%
+  Q4_K (SKaiNET)          64.1      62.9        22.00       100%
+Run 1 threads 4
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                83.5      70.4        16.87        53%
+  Q4_K (SKaiNET)          44.3      19.8        31.78       100%
+Run 2 threads 4
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                87.3      53.5        16.14        35%
+  Q4_K (SKaiNET)          30.9      21.8        45.65       100%
+Run 2 threads 1
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               196.3     146.9         7.18        45%
+  Q4_K (SKaiNET)          88.7      64.5        15.88       100%
+Run 3 threads 1
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               159.1     143.7         8.86        40%
+  Q4_K (SKaiNET)          64.3      63.6        21.93       100%
+Run 3 threads 4
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                54.1      49.4        26.06        37%
+  Q4_K (SKaiNET)          20.0      17.9        70.33       100%
+Run 4 threads 4
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                60.9      53.0        23.15        33%
+  Q4_K (SKaiNET)          19.8      18.4        71.22       100%
+Run 4 threads 1
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               170.3     157.7         8.27        55%
+  Q4_K (SKaiNET)          93.1      65.9        15.14       100%
+Run 5 threads 1
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               158.1     150.7         8.91        42%
+  Q4_K (SKaiNET)          65.8      64.2        21.42       100%
+Run 5 threads 4
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                51.1      50.8        27.58        37%
+  Q4_K (SKaiNET)          18.8      18.7        74.91       100%
+Sensitivity: threads 1, 21 rounds
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon               145.7     143.3         9.67        44%
+  Q4_K (SKaiNET)          64.0      63.4        22.03       100%
+Sensitivity: threads 4, 21 rounds
+  kernel             median ms   best ms   Gweights/s    vs Q4_K
+  fq4 neon                50.1      48.0        28.15        38%
+  Q4_K (SKaiNET)          18.8      17.9        74.78       100%
