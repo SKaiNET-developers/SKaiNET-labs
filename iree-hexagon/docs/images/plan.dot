@@ -1,0 +1,5 @@
+digraph{graph[fontname="Helvetica",bgcolor="white",pad=0.25];node[fontname="Helvetica",fontsize=13,shape=box,style="rounded,filled",fillcolor="#eef2f7",color="#5b6b7f",margin="0.18,0.12"];edge[fontname="Helvetica",fontsize=11,color="#5b6b7f"]; rankdir=LR;nodesep=0.35;ranksep=0.35;
+s1[label="1  Compile\nfor v75\n(laptop)"];s2[label="2  Build runtime\nfor Linux + v75\n(laptop)"];s3[label="3  First run\n32 x 32 matrix\n(board)",penwidth=2.5];s4[label="4  One\nSKaiNET graph\n(board)"];s5[label="5  Measure\na real model\n(board)"];
+x[label="Stop, write down why, tell the user",fillcolor="#fbdcd8",color="#b03a2e"];
+s1->s2[label="gate 1"];s2->s3[label="gate 2"];s3->s4[label="go"];s4->s5[label="gate 4"];
+s1->x[style=dashed,constraint=false];s2->x[style=dashed,constraint=false];s3->x[style=dashed];s4->x[style=dashed,constraint=false];{rank=same;s3;x}}

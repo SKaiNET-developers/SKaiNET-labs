@@ -1,0 +1,8 @@
+digraph{graph[fontname="Helvetica",bgcolor="white",pad=0.25];node[fontname="Helvetica",fontsize=13,shape=box,style="rounded,filled",fillcolor="#eef2f7",color="#5b6b7f",margin="0.18,0.12"];edge[fontname="Helvetica",fontsize=11,color="#5b6b7f"]; rankdir=TB;nodesep=0.3;ranksep=0.35;
+c[label="Compiler plugin\nv75: flags only, untested",fillcolor="#fff1cc",color="#a87400"];
+r[label="Runtime driver on the CPU\nAndroid build only",fillcolor="#fbdcd8",color="#b03a2e"];
+f[label="libcdsprpc + kernel driver\ninstalled and running",fillcolor="#dff2e1",color="#2f7d3b"];
+s[label="NPU library\nbuilt for v79 only",fillcolor="#fbdcd8",color="#b03a2e"];
+k[label="Matrix kernels (HMX)\n16-bit float, v79",fillcolor="#fbdcd8",color="#b03a2e"];
+v[label="On-chip memory\nsize unknown",fillcolor="#fff1cc",color="#a87400"];
+c->r[label=" .vmfb"];r->f->s;s->k;s->v;}

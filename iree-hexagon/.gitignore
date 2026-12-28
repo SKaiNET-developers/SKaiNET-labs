@@ -1,0 +1,6 @@
+/third-party/
+/build*/
+/downloads/
+*.vmfb
+*.gguf
+*.so

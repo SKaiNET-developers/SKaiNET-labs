@@ -1,0 +1,6 @@
+digraph{graph[fontname="Helvetica",bgcolor="white",pad=0.25];node[fontname="Helvetica",fontsize=13,shape=box,style="rounded,filled",fillcolor="#eef2f7",color="#5b6b7f",margin="0.18,0.12"];edge[fontname="Helvetica",fontsize=11,color="#5b6b7f"]; rankdir=LR;nodesep=0.35;ranksep=0.45;
+subgraph cluster_l{label="Laptop";style="rounded";color="#9aa7b5";fontsize=14;
+a[label="SKaiNET graph",fillcolor="#dff2e1",color="#2f7d3b"];b[label="StableHLO",fillcolor="#dff2e1",color="#2f7d3b"];c[label="iree-compile\n+ Hexagon plugin",fillcolor="#fff1cc",color="#a87400"];d[label=".vmfb file\nwith NPU code",fillcolor="#fff1cc",color="#a87400"];a->b->c->d;}
+subgraph cluster_b{label="VENTUNO Q";style="rounded";color="#9aa7b5";fontsize=14;
+e[label="IREE runtime\n+ hexagon driver",fillcolor="#fbdcd8",color="#b03a2e"];f[label="FastRPC",fillcolor="#dff2e1",color="#2f7d3b"];g[label="NPU library\non Hexagon v75",fillcolor="#fbdcd8",color="#b03a2e"];e->f->g;}
+d->e[label="copy"];}

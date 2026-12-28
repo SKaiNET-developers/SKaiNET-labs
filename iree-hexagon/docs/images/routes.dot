@@ -1,0 +1,5 @@
+digraph{graph[fontname="Helvetica",bgcolor="white",pad=0.25];node[fontname="Helvetica",fontsize=13,shape=box,style="rounded,filled",fillcolor="#eef2f7",color="#5b6b7f",margin="0.18,0.12"];edge[fontname="Helvetica",fontsize=11,color="#5b6b7f"]; rankdir=LR;nodesep=0.22;ranksep=0.55;
+m1[label="Qualcomm's\nready-made models"];m2[label="GGUF file, Q4_0"];m3[label="Gemma, .litertlm"];m4[label="SKaiNET graph"];
+r1[label="GenieX",fillcolor="#fff1cc",color="#a87400"];r2[label="llama.cpp\nNPU backend",fillcolor="#dff2e1",color="#2f7d3b"];r3[label="LiteRT-LM",fillcolor="#fff1cc",color="#a87400"];r4[label="IREE + plugin",fillcolor="#fbdcd8",color="#b03a2e"];
+q[label="FastRPC driver",fillcolor="#dff2e1",color="#2f7d3b"];n[label="Hexagon NPU\nv75",fillcolor="#dff2e1",color="#2f7d3b"];
+m1->r1;m2->r2;m3->r3;m4->r4;r1->q;r2->q;r3->q;r4->q;q->n;}
