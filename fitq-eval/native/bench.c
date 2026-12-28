@@ -1,10 +1,10 @@
 /*
  * One token's worth of matrix products of Qwen3-1.7B: every attention and MLP matrix of 28 layers,
- * once as fq4 and once as Q4_K through SKaiNET's own kernel. Weights are random, since neither
+ * once as fq3, once as fq4 and once as Q4_K through SKaiNET's own kernel. Weights are random, since neither
  * kernel's speed depends on their values, and larger than any cache, so reading memory counts.
  */
 #define _POSIX_C_SOURCE 200809L
-#include "fitq_fq4.h"
+#include "fitq_kernels.h"
 #include "skainet_kernels.h"
 #include "skainet_row_threads.h"
 #include <math.h>
@@ -20,7 +20,7 @@ static uint32_t rnd(void) { seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed 
 static double now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec + 1e-9 * t.tv_nsec; }
 static int cmp(const void *a, const void *b) { const double x = *(const double *)a, y = *(const double *)b; return (x > y) - (x < y); }
 
-typedef struct { const fitq_fq4_kernel *k; const fitq_fq4 *w; const fitq_activation *a; float *y; } job;
+typedef struct { const fitq_kernel *k; const fitq_weight *w; const fitq_activation *a; float *y; } job;
 static void work(void *p, int32_t from, int32_t to) { const job *j = p; j->k->rows(j->w, j->a, j->y, from / 16, to / 16); }
 
 int main(int argc, char **argv) {
@@ -28,11 +28,11 @@ int main(int argc, char **argv) {
     size_t weights = 0;
     for (int i = 0; i < 7; i++) weights += (size_t)SHAPES[i][0] * SHAPES[i][1];
     weights *= LAYERS;
-    const size_t fq4_bytes = weights / 2, q4k_bytes = weights / 256 * 144;
-    uint32_t *fq4 = aligned_alloc(64, fq4_bytes);
+    const size_t fitq_bytes = weights / 2, q4k_bytes = weights / 256 * 144;
+    uint32_t *fitq = aligned_alloc(64, fitq_bytes);
     uint8_t *q4k = aligned_alloc(64, (q4k_bytes + 63) / 64 * 64);
-    if (!fq4 || !q4k) { fprintf(stderr, "not enough memory\n"); return 1; }
-    for (size_t i = 0; i < fq4_bytes / 4; i++) fq4[i] = rnd();
+    if (!fitq || !q4k) { fprintf(stderr, "not enough memory\n"); return 1; }
+    for (size_t i = 0; i < fitq_bytes / 4; i++) fitq[i] = rnd();
     for (size_t i = 0; i < q4k_bytes / 4; i++) ((uint32_t *)q4k)[i] = rnd();
     for (size_t i = 0; i < q4k_bytes; i += 144) { q4k[i] = q4k[i + 2] = 0; q4k[i + 1] = q4k[i + 3] = 0x14; } /* scales of about 0.001 */
 
@@ -45,9 +45,15 @@ int main(int argc, char **argv) {
     fitq_activation a = { rotated, values, block_scales, sums };
 
     const char *names[] = { "avx512vnni", "avx2", "neon", "scalar" };
-    const fitq_fq4_kernel *kernels[4];
+    const fitq_kernel *kernels[6];
     int n = 0;
-    for (int i = 0; i < 4; i++) { const fitq_fq4_kernel *k = fitq_fq4_select(names[i]); if (k && (i < 3 || n == 0)) kernels[n++] = k; }
+    for (int bits = 3; bits <= 4; bits++) {
+        const int first = n;
+        for (int i = 0; i < 4; i++) {
+            const fitq_kernel *k = fitq_select(bits, names[i]);
+            if (k && (i < 3 || n == first)) kernels[n++] = k; /* the scalar kernel only where there is no other */
+        }
+    }
     double *times = malloc(sizeof(double) * (size_t)(n + 1) * (size_t)rounds);
     float sink = 0;
     for (int round = -1; round < rounds; round++) { /* the first round only warms up */
@@ -59,7 +65,8 @@ int main(int argc, char **argv) {
                 if (c == n) {
                     skainet_q4k_matmul_rm(x, 0, q4k + at / 256 * 144, 0, cols, rows, y, 0);
                 } else {
-                    const fitq_fq4 w = { fq4 + at / 8, scales, signs, signs, rows, cols, 128, 128, 128, 0.12f };
+                    const int32_t bits = kernels[c]->bits;
+                    const fitq_weight w = { fitq + at / 32 * (size_t)bits, scales, signs, signs, bits, rows, cols, 128, 128, 128, 0.12f };
                     kernels[c]->prepare(&w, x, &a);
                     job j = { kernels[c], &w, &a, y };
                     skainet_run_rows(work, &j, rows);
@@ -77,7 +84,8 @@ int main(int argc, char **argv) {
     for (int c = 0; c <= n; c++) {
         const double median = times[c * rounds + rounds / 2];
         char name[32];
-        snprintf(name, sizeof name, c == n ? "Q4_K (SKaiNET)" : "fq4 %s", c == n ? "" : kernels[c]->name);
+        if (c == n) snprintf(name, sizeof name, "Q4_K (SKaiNET)");
+        else snprintf(name, sizeof name, "fq%d %s", (int)kernels[c]->bits, kernels[c]->name);
         printf("  %-18s %9.1f %9.1f %12.2f %9.0f%%\n", name, median * 1e3, times[c * rounds] * 1e3, (double)weights / median / 1e9, 100 * base / median);
     }
     if (isnan(sink)) printf("unexpected NaN\n");
