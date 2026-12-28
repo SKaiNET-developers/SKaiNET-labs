@@ -5,7 +5,7 @@ Each step has a gate. If a gate fails, stop, write down why, and tell the user.
 
 ![Five steps with gates](images/plan.svg)
 
-## Step 1: compile for v75 (laptop only)
+## Step 1: compile for v75 (build machine only)
 
 1. Clone the plugin at `42316d3a40`; download the matching release `v0.0.20261223.023830` (176 MB).
 2. Compile `examples/matmul/matmul.mlir` (32 x 32, 16-bit float):
@@ -21,7 +21,7 @@ Each step has a gate. If a gate fails, stop, write down why, and tell the user.
 **Gate 1:** both `.vmfb` files exist, and the NPU code inside is marked v75.
 **Stop if** the compiler cannot produce v75 code. A bug report to Roofline is then the next move.
 
-## Step 2: build the runtime for Linux and v75 (laptop only)
+## Step 2: build the runtime for Linux and v75 (build machine only)
 
 1. Build `libhexagon_dsp_skel.so` with `_HEXAGON_MV` 75 and `+hmxv75`.
 2. Build `iree-run-module` for arm64 Linux, against glibc 2.39 or older (Ubuntu 24.04), linked to `libcdsprpc`.

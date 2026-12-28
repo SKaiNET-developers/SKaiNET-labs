@@ -1,6 +1,6 @@
 # Next step
 
-**Now:** step 1 of [the plan](docs/04-plan.md), compile for v75. It needs the laptop only. Stop at its
+**Now:** step 1 of [the plan](docs/04-plan.md), compile for v75. It needs the build machine only, not the board. Stop at its
 gate and report before going on to step 2.
 
 Before starting, read [README.md](README.md) and the pages in [docs/](docs/).
@@ -15,8 +15,8 @@ Before starting, read [README.md](README.md) and the pages in [docs/](docs/).
 
 | Step | What | Where | State |
 | --- | --- | --- | --- |
-| 1 | Compile for v75 | laptop | next |
-| 2 | Build the runtime for Linux and v75 | laptop | open |
+| 1 | Compile for v75 | build machine | next |
+| 2 | Build the runtime for Linux and v75 | build machine | open |
 | 3 | First run, 32 x 32 matrix | board | open |
 | 4 | One SKaiNET graph | board | open |
 | 5 | Measure a real model | board | open |

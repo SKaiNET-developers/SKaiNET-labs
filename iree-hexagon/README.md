@@ -32,7 +32,7 @@ Green: works or is in place. Yellow: exists, untested on this board. Red: has to
 
 ## Next step
 
-Step 1 of the plan, on the laptop only: see [PLAN.md](PLAN.md).
+Step 1 of the plan, on the build machine only: see [PLAN.md](PLAN.md).
 
 ## License
 

@@ -4,7 +4,7 @@
 
 | Part | Runs on | Task |
 | --- | --- | --- |
-| Compiler plugin | laptop (x86-64) | turns StableHLO into NPU code, packed into a `.vmfb` file |
+| Compiler plugin | build machine (x86-64) | turns StableHLO into NPU code, packed into a `.vmfb` file |
 | Runtime driver (HAL driver `hexagon`) | board CPU | loads the `.vmfb`, manages memory, sends work to the NPU |
 | `libhexagon_dsp_skel.so` | NPU | receives the work, runs it on the vector (HVX) and matrix (HMX) units |
 
@@ -35,7 +35,7 @@ In the plugin's tests, v75 appears only in the compiler's text tests, never on a
 ## Shortcuts
 
 - **The compiler need not be built.** Releases contain it for x86-64 Linux together with the Android runtime (one 176 MB file, for example `v0.0.20261223.023830`).
-- **A Linux toolchain exists.** llama.cpp builds its NPU backend for "ARM64 Linux" with a Docker image of [snapdragon-toolchain](https://github.com/snapdragon-toolchain) that contains the Hexagon SDK. Docker is on the laptop.
+- **A Linux toolchain exists.** llama.cpp builds its NPU backend for "ARM64 Linux" with a Docker image of [snapdragon-toolchain](https://github.com/snapdragon-toolchain) that contains the Hexagon SDK. It needs Docker.
 - **The SDK needs no login:** the plugin's build downloads version 6.4.0.2 from the same project. **Its licence has not been read.**
 
 ## What the plugin's tests cover
