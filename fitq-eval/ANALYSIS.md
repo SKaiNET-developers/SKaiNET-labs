@@ -6,7 +6,7 @@ second set of kernels (branch `feature/fitq-faster-kernels`, commit `711f47b`).
 **Short answer: speed no longer rules it out, but one more measurement should come first.** On an
 Apple M4 Pro the new NEON kernels reach 78 to 79% (`fq3`) and 63% (`fq4`) of the speed of SKaiNET's
 Q4_K kernel on one core, above the 50% pass mark in the [README](README.md). The first `fq4` kernel
-reached 37%. The new kernels are not timed on any other ARM machine yet, and the published 3-bit model
+reached 37%. On M1 Pro and DGX Spark, `fq3` cleared 50% with one and four threads. The published 3-bit model
 also needs an `fq6` kernel, which does not exist.
 
 Each section says whether its content was measured or reasoned. Reasoned parts are not verified.
@@ -33,8 +33,9 @@ of 7 rounds, three runs each.
 - The weights are random. This is the kernel alone, not tokens per second in SKaiNET.
 - Correctness holds: `native/test.py` passes for the scalar and NEON kernels of `fq3` and `fq4`. They
   match the official FITQ vectors within 2^-22 and agree bit for bit on six random shapes.
-- Other ARM machines have only the first `fq4` kernel so far. It reached 43 to 45% of Q4_K with one
-  thread and 37 to 40% with four on an Apple M1 Pro and on the DGX Spark CPU, see
+- On M1 Pro the updated `fq4` reached 75.1% and 57.1% of Q4_K throughput (one and four threads).
+  On DGX Spark it reached 58.0% and 49.8%. The new `fq3` reached 93.6% and 75.3% on M1 Pro
+  and 69.6% and 56.1% on Spark. See
   [native/benchmarks/arm](native/benchmarks/arm/README.md).
 
 To repeat it:
@@ -184,9 +185,7 @@ The realistic FITQ targets on these chips are the CPU kernel and the Mali GPU th
 
 ## Recommendation
 
-1. Time the second set of kernels on the M1 Pro and the DGX Spark, with
-   [native/benchmarks/arm](native/benchmarks/arm/README.md), and on one real target device, for
-   example a Pixel 8a or the SL2610 board.
+1. Time the second set of kernels on a target device, for example a Pixel 8a or the SL2610 board.
 2. If they stay above 50% there, plan the backport, starting with `fq3`.
 3. Write and time an `fq6` kernel, which the output head of the published checkpoint needs.
 4. Repeat the quality comparison against a calibrated GGUF.
@@ -195,8 +194,7 @@ The realistic FITQ targets on these chips are the CPU kernel and the Mali GPU th
 
 ## Open questions
 
-- Speed of the second set of kernels on any ARM machine other than the M4 Pro, on small ARM cores,
-  and with more than four threads.
+- Speed of the second set of kernels on small ARM cores and with more than four threads.
 - Speed of an `fq6` kernel on any hardware.
 - Peak memory and tokens per second in SKaiNET.
 - Whether IREE fuses an integer decode into the following matrix product.

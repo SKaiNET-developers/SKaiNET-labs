@@ -10,7 +10,11 @@ def summary(values):
 
 def report(path):
     lines = path.read_text().splitlines()
-    if "6 random shapes: scalar, neon agree bit for bit, digest ab203663be260416" not in lines:
+    if "6 random shapes with fq3 and fq4: scalar, neon agree bit for bit, digest 2ef2aa32136f35b7" in lines:
+        kernels = ["fq3", "fq4"]
+    elif "6 random shapes: scalar, neon agree bit for bit, digest ab203663be260416" in lines:
+        kernels = ["fq4"]
+    else:
         raise ValueError(f"{path}: missing expected scalar/NEON check")
     starts = [i for i, line in enumerate(lines) if line.startswith(("Run ", "Sensitivity:"))]
     expected = [f"Run {r} threads {t}" for r in range(1, 6)
@@ -18,21 +22,29 @@ def report(path):
     expected += [f"Sensitivity: threads {t}, 21 rounds" for t in (1, 4)]
     if [lines[i] for i in starts] != expected:
         raise ValueError(f"{path}: incomplete or unexpected run order")
-    pairs = {1: [], 4: []}
+    pairs = {(t, k): [] for t in (1, 4) for k in kernels}
     for i in starts:
-        rows = lines[i+2:i+4]
-        if len(rows) != 2 or not rows[0].strip().startswith("fq4 neon ") or not rows[1].strip().startswith("Q4_K (SKaiNET) "):
-            raise ValueError(f"{path}: missing timing pair after {lines[i]}")
-        f, q = (float(row.split()[2]) for row in rows)
-        if not all(0 < x < float("inf") for x in (f, q)):
+        labels = [k + " neon" for k in kernels] + ["Q4_K (SKaiNET)"]
+        rows = lines[i+2:i+2+len(labels)]
+        if len(rows) != len(labels) or any(
+            not row.strip().startswith(label + " ") for row, label in zip(rows, labels)
+        ):
+            raise ValueError(f"{path}: missing timing after {lines[i]}")
+        *times, q = [float(row.split()[2]) for row in rows]
+        if not all(0 < x < float("inf") for x in times + [q]):
             raise ValueError(f"{path}: invalid timing")
-        if lines[i].startswith("Run "):
-            pairs[int(lines[i][-1])].append((f, q, 100 * q / f))
-        else:
-            t = int(lines[i].split()[2].rstrip(","))
-            stats = " | ".join(summary(col) for col in zip(*pairs[t]))
-            print(f"| {path.stem} | {t} | {stats} | {f} / {q} / {rows[0].split()[-1]} |")
+        t = int(lines[i].split("threads ")[1][0])
+        for k, f, row in zip(kernels, times, rows):
+            samples = pairs[t, k]
+            if lines[i].startswith("Run "):
+                samples.append((f, q, 100 * q / f))
+            else:
+                stats = " | ".join(summary(col) for col in zip(*samples))
+                label = f"{path.stem} {k}" if len(kernels) > 1 else path.stem
+                print(f"| {label} | {t} | {stats} | {f} / {q} / {row.split()[-1]} |")
 
 
-for filename in sys.argv[1:] or ["m1-pro.txt", "spark.txt"]:
+for filename in sys.argv[1:] or [
+    f"{host}{suffix}.txt" for suffix in ("-beta", "-control", "") for host in ("m1-pro", "spark")
+]:
     report(Path(filename))
